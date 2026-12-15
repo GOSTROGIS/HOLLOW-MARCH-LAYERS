@@ -397,6 +397,80 @@
    ]
   },
   {
+   "slug": "ebb-strand",
+   "file": "data/ebb-strand.json",
+   "bytes": 55244,
+   "bbox": [
+    59.55,
+    -152.0,
+    59.85,
+    -151.2
+   ],
+   "origin": {
+    "lat": 59.64,
+    "lon": -151.55
+   },
+   "counts": {
+    "transport": 371,
+    "boundary": 9,
+    "civic": 37,
+    "historic": 6,
+    "landuse": 2,
+    "recreation": 21,
+    "hydro": 1
+   },
+   "kinds": {
+    "boundary/administrative:8": 6,
+    "boundary/nature_reserve": 3,
+    "civic/clinic": 3,
+    "civic/dentist": 2,
+    "civic/fire_station": 2,
+    "civic/government": 5,
+    "civic/healthcare:alternative": 2,
+    "civic/healthcare:audiologist": 1,
+    "civic/healthcare:centre": 1,
+    "civic/healthcare:clinic": 1,
+    "civic/healthcare:physiotherapist": 1,
+    "civic/healthcare:speech_therapist": 1,
+    "civic/pharmacy": 1,
+    "civic/place_of_worship": 5,
+    "civic/police": 2,
+    "civic/post_office": 4,
+    "civic/school": 2,
+    "civic/social_facility": 4,
+    "historic/gallery": 2,
+    "historic/memorial": 1,
+    "historic/monument": 1,
+    "historic/museum": 1,
+    "historic/yes": 1,
+    "hydro/spring": 1,
+    "landuse/military": 2,
+    "recreation/attraction": 2,
+    "recreation/camp_site": 1,
+    "recreation/playground": 1,
+    "recreation/swimming_pool": 1,
+    "recreation/viewpoint": 16,
+    "transport/aeroway:aerodrome": 6,
+    "transport/aeroway:runway": 7,
+    "transport/aeroway:taxiway": 19,
+    "transport/bike:cycleway": 17,
+    "transport/ferry-route": 20,
+    "transport/pier": 48,
+    "transport/taxi": 9,
+    "transport/trail:path": 77,
+    "transport/trail:steps": 22,
+    "transport/trail:track": 136,
+    "transport/transit:platform": 1,
+    "transport/transit:station": 9
+   },
+   "sources": [
+    {
+     "source": "OpenStreetMap via Overpass",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    }
+   ]
+  },
+  {
    "slug": "howe-sound",
    "file": "data/howe-sound.json",
    "bytes": 479893,
@@ -518,6 +592,296 @@
    ]
   },
   {
+   "slug": "mirror-salt",
+   "file": "data/mirror-salt.json",
+   "bytes": 69598,
+   "bbox": [
+    40.6,
+    -114.2,
+    40.9,
+    -113.75
+   ],
+   "origin": {
+    "lat": 40.74,
+    "lon": -114.04
+   },
+   "counts": {
+    "transport": 262,
+    "boundary": 8,
+    "civic": 2,
+    "hazards": 1,
+    "historic": 4,
+    "hydro": 6,
+    "recreation": 1
+   },
+   "kinds": {
+    "boundary/administrative:8": 1,
+    "boundary/nature_reserve": 3,
+    "boundary/political": 4,
+    "civic/police": 1,
+    "civic/school": 1,
+    "hazards/quarry": 1,
+    "historic/monument": 4,
+    "hydro/cave_entrance": 6,
+    "recreation/playground": 1,
+    "transport/aeroway:runway": 2,
+    "transport/aeroway:taxiway": 3,
+    "transport/bike:cycleway": 5,
+    "transport/rail:rail": 9,
+    "transport/trail:path": 12,
+    "transport/trail:steps": 1,
+    "transport/trail:track": 230
+   },
+   "sources": [
+    {
+     "source": "OpenStreetMap via Overpass",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    }
+   ]
+  },
+  {
+   "slug": "pale-measure",
+   "file": "data/pale-measure.json",
+   "bytes": 572834,
+   "bbox": [
+    40.68,
+    -112.0,
+    40.84,
+    -111.78
+   ],
+   "origin": {
+    "lat": 40.76,
+    "lon": -111.89
+   },
+   "counts": {
+    "transport": 7326,
+    "boundary": 130,
+    "recreation": 164,
+    "civic": 358,
+    "historic": 123,
+    "cemetery": 1,
+    "landuse": 21,
+    "hydro": 12,
+    "hazards": 14
+   },
+   "kinds": {
+    "boundary/administrative:10": 95,
+    "boundary/administrative:6": 2,
+    "boundary/administrative:8": 23,
+    "boundary/nature_reserve": 9,
+    "boundary/protected_area": 1,
+    "cemetery/cemetery": 1,
+    "civic/arts_centre": 1,
+    "civic/clinic": 29,
+    "civic/community_centre": 16,
+    "civic/dentist": 48,
+    "civic/doctors": 7,
+    "civic/fire_station": 2,
+    "civic/government": 29,
+    "civic/healthcare:alternative": 11,
+    "civic/healthcare:audiologist": 1,
+    "civic/healthcare:centre": 1,
+    "civic/healthcare:counselling": 15,
+    "civic/healthcare:doctor": 1,
+    "civic/healthcare:hospice": 1,
+    "civic/healthcare:optometrist": 2,
+    "civic/healthcare:physiotherapist": 3,
+    "civic/healthcare:psychotherapist": 6,
+    "civic/healthcare:rehabilitation": 4,
+    "civic/healthcare:yes": 5,
+    "civic/hospital": 1,
+    "civic/kindergarten": 15,
+    "civic/library": 3,
+    "civic/pharmacy": 36,
+    "civic/place_of_worship": 39,
+    "civic/police": 4,
+    "civic/post_office": 11,
+    "civic/school": 28,
+    "civic/social_facility": 24,
+    "civic/theatre": 10,
+    "civic/townhall": 2,
+    "civic/university": 3,
+    "hazards/hazard:rattlesnakes": 2,
+    "hazards/hazard:road_narrows": 3,
+    "hazards/quarry": 9,
+    "historic/chimney": 1,
+    "historic/gallery": 16,
+    "historic/heritage": 2,
+    "historic/memorial": 47,
+    "historic/monument": 45,
+    "historic/museum": 10,
+    "historic/school": 1,
+    "historic/yes": 1,
+    "hydro/spring": 11,
+    "hydro/waterfall": 1,
+    "landuse/grass": 1,
+    "landuse/industrial": 1,
+    "landuse/military": 1,
+    "landuse/residential": 18,
+    "recreation/attraction": 26,
+    "recreation/camp_site": 1,
+    "recreation/dog_park": 2,
+    "recreation/garden": 3,
+    "recreation/park": 7,
+    "recreation/picnic_site": 43,
+    "recreation/pitch": 19,
+    "recreation/playground": 13,
+    "recreation/sports_centre": 11,
+    "recreation/swimming_pool": 2,
+    "recreation/track": 7,
+    "recreation/viewpoint": 30,
+    "transport/aeroway:helipad": 5,
+    "transport/aeroway:runway": 3,
+    "transport/aeroway:taxiway": 474,
+    "transport/bike:cycleway": 2003,
+    "transport/bus_stop": 20,
+    "transport/pier": 2,
+    "transport/rail:abandoned": 29,
+    "transport/rail:disused": 51,
+    "transport/rail:light_rail": 177,
+    "transport/rail:rail": 572,
+    "transport/rail:tram": 12,
+    "transport/station": 32,
+    "transport/taxi": 3,
+    "transport/trail:path": 1032,
+    "transport/trail:steps": 821,
+    "transport/trail:track": 97,
+    "transport/tram_stop": 13,
+    "transport/transit:platform": 1695,
+    "transport/transit:station": 3,
+    "transport/transit:stop_position": 282
+   },
+   "sources": [
+    {
+     "source": "OpenStreetMap via Overpass",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    }
+   ]
+  },
+  {
+   "slug": "rime-lantern",
+   "file": "data/rime-lantern.json",
+   "bytes": 85363,
+   "bbox": [
+    58.2,
+    -134.85,
+    58.45,
+    -134.2
+   ],
+   "origin": {
+    "lat": 58.3,
+    "lon": -134.42
+   },
+   "counts": {
+    "transport": 542,
+    "boundary": 49,
+    "hazards": 2,
+    "recreation": 24,
+    "hydro": 5,
+    "civic": 29,
+    "historic": 11,
+    "landuse": 5
+   },
+   "kinds": {
+    "boundary/administrative:6": 2,
+    "boundary/nature_reserve": 47,
+    "civic/clinic": 1,
+    "civic/dentist": 1,
+    "civic/doctors": 1,
+    "civic/fire_station": 1,
+    "civic/government": 5,
+    "civic/library": 4,
+    "civic/pharmacy": 2,
+    "civic/place_of_worship": 3,
+    "civic/police": 3,
+    "civic/post_office": 3,
+    "civic/school": 3,
+    "civic/theatre": 1,
+    "civic/university": 1,
+    "hazards/mineshaft": 1,
+    "hazards/quarry": 1,
+    "historic/gallery": 1,
+    "historic/memorial": 6,
+    "historic/monument": 1,
+    "historic/museum": 2,
+    "historic/tomb": 1,
+    "hydro/cave_entrance": 1,
+    "hydro/waterfall": 4,
+    "landuse/military": 4,
+    "landuse/residential": 1,
+    "recreation/attraction": 3,
+    "recreation/camp_site": 2,
+    "recreation/marina": 1,
+    "recreation/park": 1,
+    "recreation/pitch": 1,
+    "recreation/playground": 2,
+    "recreation/swimming_pool": 2,
+    "recreation/viewpoint": 12,
+    "transport/aeroway:aerodrome": 1,
+    "transport/aeroway:helipad": 1,
+    "transport/aeroway:runway": 2,
+    "transport/aeroway:taxiway": 49,
+    "transport/bike:cycleway": 83,
+    "transport/ferry-route": 10,
+    "transport/pier": 103,
+    "transport/rail:funicular": 1,
+    "transport/trail:path": 136,
+    "transport/trail:steps": 41,
+    "transport/trail:track": 50,
+    "transport/transit:platform": 59,
+    "transport/transit:station": 5,
+    "transport/transit:stop_position": 1
+   },
+   "sources": [
+    {
+     "source": "OpenStreetMap via Overpass",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    }
+   ]
+  },
+  {
+   "slug": "salt-watch",
+   "file": "data/salt-watch.json",
+   "bytes": 110720,
+   "bbox": [
+    41.65,
+    -114.9,
+    42.45,
+    -114.4
+   ],
+   "origin": {
+    "lat": 41.99,
+    "lon": -114.67
+   },
+   "counts": {
+    "transport": 294,
+    "boundary": 2,
+    "historic": 90,
+    "hazards": 27,
+    "hydro": 4
+   },
+   "kinds": {
+    "boundary/nature_reserve": 1,
+    "boundary/political": 1,
+    "hazards/quarry": 27,
+    "historic/milestone": 1,
+    "historic/mine": 60,
+    "historic/mine_shaft": 29,
+    "hydro/spring": 4,
+    "transport/aeroway:runway": 1,
+    "transport/aeroway:taxiway": 8,
+    "transport/rail:abandoned": 4,
+    "transport/trail:path": 3,
+    "transport/trail:track": 278
+   },
+   "sources": [
+    {
+     "source": "OpenStreetMap via Overpass",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    }
+   ]
+  },
+  {
    "slug": "smothered-kiln",
    "file": "data/smothered-kiln.json",
    "bytes": 29893,
@@ -573,6 +937,139 @@
      "source": "BC GeoBC WFS WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW",
      "licence": "Open Government Licence - British Columbia",
      "features": 2
+    }
+   ]
+  },
+  {
+   "slug": "white-meridian",
+   "file": "data/white-meridian.json",
+   "bytes": 595612,
+   "bbox": [
+    37.6,
+    -118.25,
+    38.5,
+    -117.05
+   ],
+   "origin": {
+    "lat": 38.07,
+    "lon": -117.23
+   },
+   "counts": {
+    "transport": 4677,
+    "boundary": 28,
+    "historic": 16,
+    "recreation": 8,
+    "hazards": 267,
+    "civic": 14,
+    "hydro": 218,
+    "cemetery": 1
+   },
+   "kinds": {
+    "boundary/administrative:6": 5,
+    "boundary/nature_reserve": 6,
+    "boundary/political": 14,
+    "boundary/protected_area": 3,
+    "cemetery/cemetery": 1,
+    "civic/clinic": 1,
+    "civic/doctors": 1,
+    "civic/fire_station": 1,
+    "civic/government": 3,
+    "civic/healthcare:rehabilitation": 1,
+    "civic/place_of_worship": 1,
+    "civic/post_office": 2,
+    "civic/school": 4,
+    "hazards/adit": 13,
+    "hazards/mineshaft": 31,
+    "hazards/quarry": 221,
+    "hazards/volcano": 2,
+    "historic/archaeological_site": 1,
+    "historic/memorial": 3,
+    "historic/mine": 2,
+    "historic/minecart": 2,
+    "historic/ruins": 4,
+    "historic/tomb": 1,
+    "historic/yes": 3,
+    "hydro/hot_spring": 5,
+    "hydro/spring": 213,
+    "recreation/attraction": 2,
+    "recreation/camp_site": 1,
+    "recreation/park": 3,
+    "recreation/picnic_site": 1,
+    "recreation/viewpoint": 1,
+    "transport/aeroway:aerodrome": 5,
+    "transport/aeroway:runway": 11,
+    "transport/aeroway:taxiway": 28,
+    "transport/rail:abandoned": 50,
+    "transport/trail:path": 25,
+    "transport/trail:track": 4558
+   },
+   "sources": [
+    {
+     "source": "OpenStreetMap via Overpass",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    }
+   ]
+  },
+  {
+   "slug": "white-wells",
+   "file": "data/white-wells.json",
+   "bytes": 301351,
+   "bbox": [
+    36.55,
+    -116.95,
+    37.05,
+    -116.3
+   ],
+   "origin": {
+    "lat": 36.95,
+    "lon": -116.72
+   },
+   "counts": {
+    "transport": 1777,
+    "boundary": 16,
+    "recreation": 6,
+    "historic": 25,
+    "civic": 6,
+    "hazards": 184,
+    "hydro": 91,
+    "landuse": 2
+   },
+   "kinds": {
+    "boundary/nature_reserve": 8,
+    "boundary/political": 8,
+    "civic/clinic": 1,
+    "civic/community_centre": 1,
+    "civic/courthouse": 1,
+    "civic/fire_station": 1,
+    "civic/police": 1,
+    "civic/townhall": 1,
+    "hazards/adit": 77,
+    "hazards/mineshaft": 98,
+    "hazards/quarry": 5,
+    "hazards/volcano": 4,
+    "historic/mine": 20,
+    "historic/museum": 1,
+    "historic/ruins": 1,
+    "historic/yes": 3,
+    "hydro/spring": 91,
+    "landuse/military": 2,
+    "recreation/attraction": 2,
+    "recreation/camp_site": 2,
+    "recreation/picnic_site": 1,
+    "recreation/track": 1,
+    "transport/aeroway:aerodrome": 1,
+    "transport/aeroway:runway": 2,
+    "transport/aeroway:taxiway": 2,
+    "transport/bike:cycleway": 2,
+    "transport/rail:abandoned": 43,
+    "transport/rail:rail": 1,
+    "transport/trail:path": 107,
+    "transport/trail:track": 1619
+   },
+   "sources": [
+    {
+     "source": "OpenStreetMap via Overpass",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
     }
    ]
   }
