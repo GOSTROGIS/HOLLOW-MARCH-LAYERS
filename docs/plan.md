@@ -21,63 +21,63 @@ residential rings). Polygons publish as simplified closed rings.
 
 ## Inventory by theme
 
-### transport — 42558 features
+### transport — 44940 features
 
-Kinds: trail:track 17203, trail:path 8034, transit:platform 4255, bike:cycleway 4153, rail:rail 2388, pier 2241, transit:stop_position 1110, trail:steps 748, aeroway:taxiway 718, rail:abandoned 470, rail:light_rail 201, rail:disused 198, trail-catalogue 164, aeroway:helipad 119, transit:station 96, rail:tram 62, aeroway:runway 60, ferry-route 53, tram_stop 52, bus_stop 52, station 50, aeroway:aerodrome 34, aeroway:apron 30, trail:bridleway 17, taxi 15, subway_entrance 15, aeroway:terminal 9, halt 5, ferry_terminal 2, bus_station 1, rail:funicular 1, rail:preserved 1, rail:subway 1
+Kinds: trail:track 17217, trail:path 8042, bike:cycleway 4158, transit:platform 3224, pier 3026, rail:rail 2617, trail-catalogue 2450, transit:stop_position 1110, aeroway:taxiway 718, rail:abandoned 487, trail:steps 328, bike-catalogue 321, rail:disused 214, rail:light_rail 201, aeroway:helipad 140, transit:station 87, rail:subway 85, rail:tram 62, aeroway:runway 60, aeroway:apron 56, ferry-route 53, station 53, tram_stop 52, bus_stop 52, aeroway:aerodrome 43, subway_entrance 24, taxi 19, trail:bridleway 17, aeroway:terminal 12, halt 5, rail:preserved 3, ferry_terminal 2, bus_station 1, rail:funicular 1
 
 Repurposing: Rail beds and ferry routes become caravan/iron roads and crossing quests; transit stops become wayshrines and fast-travel posts; trails/bike paths become hunter paths and smuggler cuts; aerodromes become rookery flats / balloon yards; piers and marinas become faction docks.
 
-### civic — 3053 features
+### civic — 4082 features
 
-Kinds: place_of_worship 593, school 416, dentist 253, clinic 189, government 164, social_facility 146, pharmacy 126, post_office 120, healthcare:alternative 117, community_centre 115, doctors 103, fire_station 96, library 87, theatre 82, kindergarten 68, healthcare:physiotherapist 54, police 46, townhall 36, hospital 27, healthcare:optometrist 25, healthcare:psychotherapist 24, healthcare:counselling 22, arts_centre 19, college 16, healthcare:yes 15, courthouse 13, university 13, healthcare:laboratory 11, healthcare:rehabilitation 10, healthcare:audiologist 7, healthcare:clinic 6, healthcare:blood_donation 4, healthcare:centre 4, healthcare:speech_therapist 3, healthcare:occupational_therapist 3, healthcare:hospice 2, public_building 2, healthcare:dentist 2, healthcare:doctor 2, healthcare:podiatrist 2, healthcare:midwife 2, healthcare:massage_therapist 1, healthcare:sample_collection 1, healthcare:pharmacy 1, healthcare:occupational_therapist; physiotherapist 1, healthcare:hospital 1, healthcare:electrologist 1, healthcare:nutritional_therapist 1, healthcare:nutrition_counseling 1
+Kinds: place_of_worship 846, school 597, dentist 325, clinic 235, government 225, social_facility 186, pharmacy 161, community_centre 157, post_office 153, fire_station 145, doctors 139, healthcare:alternative 131, library 116, theatre 97, kindergarten 83, police 65, healthcare:physiotherapist 63, townhall 53, hospital 39, healthcare:optometrist 28, arts_centre 27, college 25, university 24, healthcare:counselling 24, healthcare:psychotherapist 24, courthouse 19, healthcare:yes 17, healthcare:laboratory 13, healthcare:rehabilitation 11, healthcare:clinic 7, healthcare:audiologist 7, healthcare:blood_donation 5, healthcare:centre 5, healthcare:podiatrist 3, public_building 3, healthcare:speech_therapist 3, healthcare:occupational_therapist 3, healthcare:hospice 2, healthcare:dentist 2, healthcare:doctor 2, healthcare:midwife 2, healthcare:sample_collection 2, healthcare:massage_therapist 1, healthcare:birthing_centre 1, healthcare:pharmacy 1, healthcare:occupational_therapist; physiotherapist 1, healthcare:hospital 1, healthcare:electrologist 1, healthcare:nutritional_therapist 1, healthcare:nutrition_counseling 1
 
 Repurposing: Schools become scriptoria and faction academies; hospitals/clinics become hospices (healing, plague quests); fire/police become watch houses; libraries become lore vaults; places of worship become shrines with rite mechanics; townhalls/courthouses become court seats for faction law.
 
-### recreation — 5815 features
+### recreation — 8765 features
 
-Kinds: pitch 1408, swimming_pool 1253, park 755, playground 589, viewpoint 384, beach 216, recreation-site 214, camp_site 200, picnic_site 185, attraction 141, sports_centre 139, garden 123, track 86, marina 48, golf_course 36, ice_rink 16, stadium 13, dog_park 9
+Kinds: pitch 2059, swimming_pool 1990, park 1168, playground 852, viewpoint 439, park-catalogue 350, beach 320, camp_site 292, sports_centre 223, recreation-site 217, picnic_site 199, attraction 184, garden 148, track 140, marina 56, golf_course 47, playground-catalogue 33, ice_rink 20, stadium 17, dog_park 11
 
 Repurposing: Parks/pitches/playgrounds become commons, muster fields, and festival grounds; beaches become landing/stranding sites; viewpoints become lookout towers; campsites become rest camps with ambush tables.
 
-### hazards — 2256 features
+### hazards — 3092 features
 
-Kinds: wildfire-perimeter 1249, quarry 380, brownfield 146, fire-ignition 139, mineshaft 137, adit 117, volcano 22, fire-history 15, floodplain 14, hazard:school_zone 11, hazard:dangerous_junction 7, flood-hazard 3, hazard:contamination 3, hazard:road_narrows 3, hazard:hiking 2, hazard:rattlesnakes 2, hazard:flooding 2, hazard:yes 1, hazard:landslide 1, mine 1, hazard:illegal_crossing 1
+Kinds: wildfire-perimeter 1271, flood-hazard 666, quarry 436, brownfield 216, fire-ignition 139, mineshaft 138, adit 117, fire-history 31, volcano 22, floodplain 16, hazard:school_zone 11, hazard:dangerous_junction 7, flood-catalogue 4, hazard:contamination 3, hazard:road_narrows 3, hazard:hiking 2, hazard:rattlesnakes 2, hazard:flooding 2, hazard:children 2, hazard:yes 1, hazard:landslide 1, mine 1, hazard:illegal_crossing 1
 
 Repurposing: Floodplains/hazard zones become drowned ground with seasonal water; wildfire perimeters become burn scars with ash resources; quarries/mineshafts/adits become delve entrances; brownfields become blighted ground.
 
-### landuse — 6234 features
+### landuse — 9512 features
 
-Kinds: residential 2887, retail 678, commercial 542, forest 520, industrial 451, grass 410, construction 260, religious 177, recreation_ground 126, meadow 112, military 27, landfill 18, railway 17, education 4, institutional 2, depot 2, harbour 1
+Kinds: residential 3672, zoning 1028, retail 929, commercial 859, industrial 852, forest 540, grass 498, construction 379, religious 246, recreation_ground 184, meadow 161, landfill 87, military 45, railway 20, education 5, harbour 3, institutional 2, depot 2
 
 Repurposing: Zoning/land-use rings become district character (residential rows, industrial yards, military ground) driving spawn tables, prices, and faction territory claims.
 
-### agriculture — 1331 features
+### agriculture — 1518 features
 
-Kinds: farmland 980, orchard 169, farmyard 93, plant_nursery 41, greenhouse_horticulture 41, vineyard 7
+Kinds: farmland 1116, orchard 174, farmyard 132, greenhouse_horticulture 45, plant_nursery 44, vineyard 7
 
 Repurposing: Farmland/orchards/vineyards become tithe fields, harvest events, and food-supply nodes factions fight over.
 
-### cemetery — 99 features
+### cemetery — 139 features
 
-Kinds: cemetery 99
+Kinds: cemetery 139
 
 Repurposing: Graveyards become burial grounds: undead spawns, grave-goods loot, mourner NPCs, consecration quests.
 
-### historic — 1127 features
+### historic — 1456 features
 
-Kinds: memorial 211, mine 116, building 107, monument 96, museum 92, ruins 61, maritime 61, yes 56, gallery 48, mine_shaft 44, military 26, archaeological_site 24, road 22, boundary_stone 20, alley 13, fort 11, heritage 11, path 11, cannon 10, tomb 8, house 7, wreck 6, milestone 6, district 5, railway_car 4, ship 4, heritage-area 4, lighthouse 4, train_station 3, historic-trail 3, church 3, shelter 2, tower 2, school 2, naval 2, minecart 2, railway_station 1, aircraft 1, locomotive 1, logging_equipment 1, commercial 1, hotel 1, hospital 1, place_of_worship 1, chimney 1, civic 1, boundary_stone;yes 1, wayside_cross 1, wayside_shrine 1, object 1, anchor 1, aqueduct 1, Ranch 1, truck 1, crane 1, tractor 1
+Kinds: ruins 262, memorial 233, building 152, museum 120, mine 116, monument 102, maritime 63, yes 59, gallery 50, mine_shaft 44, military 26, archaeological_site 24, road 22, boundary_stone 20, alley 13, fort 12, heritage 11, path 11, cannon 10, lighthouse 9, wreck 9, house 9, tomb 8, district 6, milestone 6, heritage-area 6, ship 5, railway_car 5, train_station 3, historic-trail 3, church 3, minecart 3, shelter 2, tower 2, school 2, naval 2, historic_district 1, city_gate 1, railway_station 1, aircraft 1, locomotive 1, logging_equipment 1, commercial 1, hotel 1, hospital 1, place_of_worship 1, chimney 1, civic 1, boundary_stone;yes 1, wayside_cross 1, wayside_shrine 1, object 1, anchor 1, aqueduct 1, Ranch 1, truck 1, crane 1, tractor 1, railway_and_ore_bin 1
 
 Repurposing: Historic sites/trails/heritage areas become ruins, relic hunts, and named lore locations with original inhabitants.
 
-### hydro — 1080 features
+### hydro — 1086 features
 
-Kinds: spring 812, waterfall 132, glacier 96, cave_entrance 26, hot_spring 13, geyser 1
+Kinds: spring 814, waterfall 135, glacier 97, cave_entrance 26, hot_spring 13, geyser 1
 
 Repurposing: Springs/hot springs become healing wells; waterfalls become power/ritual sites; glaciers become rime hazards and meltwater sources.
 
-### boundary — 2046 features
+### boundary — 2318 features
 
-Kinds: nature_reserve 774, administrative:8 282, aboriginal_lands 277, protected_area 248, protected-area 108, administrative:10 97, administrative:9 82, political 76, administrative:6 58, school-district 28, administrative 8, administrative:4 5, national_park 2, administrative:2 1
+Kinds: nature_reserve 925, aboriginal_lands 338, administrative:8 285, protected_area 260, protected-area 121, administrative:10 113, administrative:9 85, political 83, administrative:6 51, school-district 32, administrative 15, administrative:4 5, aboriginal_lands:4 2, national_park 2, administrative:2 1
 
 Repurposing: Admin/protected/school-district lines become faction borders, toll crossings, sanctuary ground, and contested marches.
 
@@ -85,30 +85,31 @@ Repurposing: Admin/protected/school-district lines become faction borders, toll 
 
 | region | bytes | transport | civic | recreation | hazards | landuse | agriculture | cemetery | historic | hydro | boundary |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| anchor-field | 337915 | 4408 | 244 | 122 | 7 | 39 | 0 | 0 | 46 | 1 | 139 |
-| blind-serai | 234981 | 951 | 13 | 49 | 29 | 1 | 0 | 0 | 5 | 221 | 17 |
-| cairnmarket | 82201 | 255 | 8 | 14 | 157 | 0 | 0 | 0 | 11 | 0 | 33 |
+| anchor-field | 497225 | 3038 | 686 | 1160 | 32 | 1328 | 21 | 3 | 76 | 1 | 122 |
+| blind-serai | 253455 | 958 | 20 | 135 | 34 | 15 | 4 | 1 | 7 | 222 | 17 |
+| cairnmarket | 207068 | 257 | 19 | 32 | 844 | 81 | 0 | 10 | 23 | 0 | 106 |
 | cinderward | 524906 | 1694 | 110 | 281 | 273 | 294 | 15 | 13 | 50 | 4 | 85 |
 | court-common | 374562 | 551 | 28 | 135 | 364 | 106 | 18 | 1 | 6 | 1 | 58 |
-| dunmire-ferry | 201389 | 1196 | 18 | 3 | 2 | 2 | 0 | 0 | 9 | 0 | 17 |
-| ebb-strand | 55244 | 371 | 37 | 21 | 0 | 2 | 0 | 0 | 6 | 1 | 9 |
+| dunmire-ferry | 242396 | 1235 | 50 | 65 | 3 | 86 | 3 | 5 | 13 | 0 | 43 |
+| ebb-strand | 96360 | 412 | 108 | 91 | 10 | 120 | 11 | 3 | 10 | 1 | 12 |
 | far-mile | 328236 | 541 | 33 | 84 | 327 | 88 | 38 | 7 | 4 | 4 | 109 |
 | gloamharbor | 283202 | 1499 | 115 | 210 | 4 | 275 | 5 | 4 | 102 | 0 | 264 |
 | hollow-abbey | 152493 | 217 | 70 | 207 | 4 | 257 | 333 | 16 | 5 | 1 | 12 |
 | howe-sound | 548455 | 3921 | 47 | 310 | 80 | 262 | 0 | 2 | 41 | 43 | 103 |
-| innermost-village | 148268 | 795 | 10 | 19 | 3 | 0 | 0 | 1 | 11 | 1 | 98 |
+| innermost-village | 174702 | 804 | 50 | 80 | 5 | 68 | 4 | 4 | 15 | 1 | 111 |
 | last-bed | 495124 | 2640 | 70 | 411 | 153 | 455 | 289 | 12 | 23 | 48 | 156 |
 | mirror-salt | 116162 | 460 | 20 | 36 | 3 | 76 | 0 | 1 | 10 | 21 | 11 |
 | ninth-mile | 296899 | 1030 | 24 | 60 | 133 | 55 | 4 | 7 | 72 | 26 | 110 |
 | pale-measure | 563762 | 4592 | 869 | 883 | 67 | 748 | 19 | 14 | 187 | 12 | 136 |
-| rime-lantern | 85363 | 542 | 29 | 24 | 2 | 5 | 0 | 0 | 11 | 5 | 49 |
+| rime-lantern | 140118 | 649 | 113 | 133 | 5 | 127 | 1 | 2 | 14 | 6 | 74 |
 | rushlight-fen | 564579 | 2992 | 394 | 1653 | 23 | 1205 | 577 | 2 | 91 | 0 | 178 |
 | salt-watch | 254507 | 837 | 8 | 17 | 29 | 68 | 19 | 1 | 90 | 69 | 6 |
 | sluice-chapel | 590404 | 4372 | 861 | 1106 | 73 | 1702 | 8 | 7 | 201 | 5 | 23 |
 | smothered-kiln | 112033 | 8 | 0 | 47 | 33 | 0 | 0 | 0 | 0 | 86 | 42 |
 | unclaimed-fields | 570791 | 2232 | 25 | 109 | 39 | 592 | 6 | 10 | 105 | 222 | 347 |
-| white-meridian | 595612 | 4677 | 14 | 8 | 267 | 0 | 0 | 1 | 16 | 218 | 28 |
-| white-wells | 301351 | 1777 | 6 | 6 | 184 | 2 | 0 | 0 | 25 | 91 | 16 |
+| washhouse-row | 512910 | 3521 | 297 | 1459 | 74 | 1291 | 0 | 2 | 70 | 3 | 147 |
+| white-meridian | 563807 | 4695 | 46 | 30 | 284 | 96 | 132 | 9 | 162 | 219 | 30 |
+| white-wells | 330310 | 1785 | 19 | 31 | 196 | 117 | 11 | 3 | 79 | 91 | 16 |
 
 ## Catalogue survey (funnel catalogue, region jurisdictions)
 
