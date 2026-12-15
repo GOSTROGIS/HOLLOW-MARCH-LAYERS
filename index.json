@@ -1,1 +1,1266 @@
-{"regions":[],"note":"provenance manifest; see docs/plan.md"}
+{
+ "title": "Hollow March layers \u2014 provenance manifest",
+ "shape": "{slug,bbox,origin{lat,lon},counts,lines[{t:theme,k:kind,p:[[x,y]...]}],points[{t,k,p:[x,y]}],sources}; local metres from origin, x east, y north; polygons as simplified closed rings in lines; matches HOLLOW-MARCH-UTILITIES data shape",
+ "byteBudgetPerRegion": 600000,
+ "method": "OSM Overpass backbone (ODbL) all regions; funnel-catalogue unrestricted layers where they intersect (BC GeoBC WFS OGL-BC, GeoYukon ArcGIS OGL-Yukon, municipal OGL ArcGIS at washhouse-row/rushlight-fen); Douglas-Peucker simplify, tolerance escalates and dense minor kinds drop to meet budget",
+ "licenceRule": "distributionRestricted or unclear licence = reference only below, geometry never published",
+ "regions": [
+  {
+   "slug": "anchor-field",
+   "file": "data/anchor-field.json",
+   "bytes": 337915,
+   "bbox": [
+    47.2,
+    -122.55,
+    47.32,
+    -122.35
+   ],
+   "origin": {
+    "lat": 47.25,
+    "lon": -122.44
+   },
+   "counts": {
+    "transport": 4408,
+    "civic": 244,
+    "recreation": 122,
+    "boundary": 139,
+    "historic": 46,
+    "landuse": 39,
+    "hydro": 1,
+    "hazards": 7
+   },
+   "kinds": {
+    "boundary/aboriginal_lands": 19,
+    "boundary/administrative:6": 7,
+    "boundary/administrative:8": 107,
+    "boundary/nature_reserve": 6,
+    "civic/arts_centre": 1,
+    "civic/clinic": 41,
+    "civic/college": 2,
+    "civic/community_centre": 10,
+    "civic/courthouse": 1,
+    "civic/dentist": 29,
+    "civic/doctors": 23,
+    "civic/government": 14,
+    "civic/healthcare:alternative": 5,
+    "civic/healthcare:blood_donation": 1,
+    "civic/healthcare:counselling": 2,
+    "civic/healthcare:hospice": 1,
+    "civic/healthcare:laboratory": 1,
+    "civic/healthcare:massage_therapist": 1,
+    "civic/healthcare:optometrist": 4,
+    "civic/healthcare:physiotherapist": 5,
+    "civic/healthcare:psychotherapist": 2,
+    "civic/healthcare:yes": 1,
+    "civic/hospital": 1,
+    "civic/kindergarten": 4,
+    "civic/library": 1,
+    "civic/pharmacy": 10,
+    "civic/place_of_worship": 39,
+    "civic/police": 2,
+    "civic/post_office": 8,
+    "civic/school": 18,
+    "civic/social_facility": 6,
+    "civic/theatre": 7,
+    "civic/townhall": 1,
+    "civic/university": 3,
+    "hazards/hazard:dangerous_junction": 7,
+    "historic/boundary_stone": 1,
+    "historic/building": 1,
+    "historic/gallery": 4,
+    "historic/memorial": 28,
+    "historic/monument": 6,
+    "historic/museum": 4,
+    "historic/yes": 2,
+    "hydro/spring": 1,
+    "landuse/commercial": 6,
+    "landuse/grass": 7,
+    "landuse/industrial": 1,
+    "landuse/residential": 19,
+    "landuse/retail": 6,
+    "recreation/attraction": 5,
+    "recreation/beach": 6,
+    "recreation/camp_site": 1,
+    "recreation/garden": 1,
+    "recreation/marina": 4,
+    "recreation/park": 22,
+    "recreation/picnic_site": 21,
+    "recreation/pitch": 10,
+    "recreation/playground": 7,
+    "recreation/sports_centre": 2,
+    "recreation/stadium": 1,
+    "recreation/track": 19,
+    "recreation/viewpoint": 23,
+    "transport/aeroway:helipad": 1,
+    "transport/bike:cycleway": 420,
+    "transport/ferry-route": 1,
+    "transport/pier": 174,
+    "transport/rail:abandoned": 25,
+    "transport/rail:disused": 38,
+    "transport/rail:rail": 658,
+    "transport/rail:tram": 29,
+    "transport/station": 7,
+    "transport/trail:path": 391,
+    "transport/trail:steps": 420,
+    "transport/trail:track": 60,
+    "transport/tram_stop": 22,
+    "transport/transit:platform": 2100,
+    "transport/transit:station": 56,
+    "transport/transit:stop_position": 6
+   },
+   "sources": [
+    {
+     "source": "OpenStreetMap via Overpass",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    }
+   ]
+  },
+  {
+   "slug": "cairnmarket",
+   "file": "data/cairnmarket.json",
+   "bytes": 61013,
+   "bbox": [
+    63.95,
+    -139.65,
+    64.18,
+    -139.2
+   ],
+   "origin": {
+    "lat": 64.06,
+    "lon": -139.43
+   },
+   "counts": {
+    "transport": 254,
+    "boundary": 33,
+    "historic": 11,
+    "recreation": 14,
+    "civic": 8,
+    "hazards": 139
+   },
+   "kinds": {
+    "boundary/aboriginal_lands": 15,
+    "boundary/administrative:6": 3,
+    "boundary/protected_area": 15,
+    "civic/arts_centre": 1,
+    "civic/college": 1,
+    "civic/government": 3,
+    "civic/library": 2,
+    "civic/townhall": 1,
+    "hazards/fire-ignition": 139,
+    "historic/archaeological_site": 4,
+    "historic/building": 1,
+    "historic/memorial": 2,
+    "historic/museum": 4,
+    "recreation/attraction": 4,
+    "recreation/camp_site": 1,
+    "recreation/picnic_site": 1,
+    "recreation/pitch": 1,
+    "recreation/viewpoint": 7,
+    "transport/aeroway:helipad": 1,
+    "transport/ferry-route": 1,
+    "transport/trail-catalogue": 163,
+    "transport/trail:path": 60,
+    "transport/trail:steps": 1,
+    "transport/trail:track": 26,
+    "transport/transit:stop_position": 2
+   },
+   "sources": [
+    {
+     "source": "OpenStreetMap via Overpass",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "source": "GeoYukon ArcGIS https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/9",
+     "licence": "Open Government Licence - Yukon",
+     "features": 387
+    },
+    {
+     "source": "GeoYukon ArcGIS https://mapservices.gov.yk.ca/arcgis/rest/services/GeoYukon/GY_Transportation/MapServer/46",
+     "licence": "Open Government Licence - Yukon",
+     "features": 163
+    },
+    {
+     "source": "GeoYukon ArcGIS https://mapservices.gov.yk.ca/arcgis/rest/services/GeoYukon/GY_LandPlanning/MapServer/1",
+     "licence": "Open Government Licence - Yukon",
+     "features": 7
+    },
+    {
+     "source": "GeoYukon ArcGIS https://mapservices.gov.yk.ca/arcgis/rest/services/GeoYukon/GY_EmergencyManagement/MapServer/14",
+     "licence": "Open Government Licence - Yukon",
+     "features": 10
+    },
+    {
+     "source": "GeoYukon ArcGIS https://mapservices.gov.yk.ca/arcgis/rest/services/GeoYukon/GY_EmergencyManagement/MapServer/8",
+     "licence": "Open Government Licence - Yukon",
+     "features": 139
+    }
+   ]
+  },
+  {
+   "slug": "howe-sound",
+   "file": "data/howe-sound.json",
+   "bytes": 479893,
+   "bbox": [
+    49.615,
+    -123.32,
+    49.805,
+    -123.03
+   ],
+   "origin": {
+    "lat": 49.6980743,
+    "lon": -123.155861
+   },
+   "counts": {
+    "transport": 3951,
+    "boundary": 62,
+    "recreation": 158,
+    "hydro": 44,
+    "landuse": 18,
+    "hazards": 27,
+    "civic": 25,
+    "historic": 23
+   },
+   "kinds": {
+    "boundary/aboriginal_lands": 2,
+    "boundary/administrative:6": 5,
+    "boundary/administrative:8": 6,
+    "boundary/nature_reserve": 39,
+    "boundary/protected-area": 2,
+    "boundary/school-district": 8,
+    "civic/clinic": 3,
+    "civic/community_centre": 1,
+    "civic/government": 4,
+    "civic/healthcare:alternative": 2,
+    "civic/healthcare:dentist": 1,
+    "civic/healthcare:yes": 1,
+    "civic/library": 2,
+    "civic/pharmacy": 3,
+    "civic/place_of_worship": 1,
+    "civic/post_office": 5,
+    "civic/theatre": 1,
+    "civic/townhall": 1,
+    "hazards/adit": 11,
+    "hazards/floodplain": 3,
+    "hazards/hazard:yes": 1,
+    "hazards/volcano": 1,
+    "hazards/wildfire-perimeter": 11,
+    "historic/archaeological_site": 2,
+    "historic/gallery": 1,
+    "historic/locomotive": 1,
+    "historic/memorial": 10,
+    "historic/monument": 1,
+    "historic/wreck": 2,
+    "historic/yes": 6,
+    "hydro/cave_entrance": 1,
+    "hydro/glacier": 9,
+    "hydro/waterfall": 34,
+    "landuse/residential": 18,
+    "recreation/attraction": 38,
+    "recreation/beach": 1,
+    "recreation/camp_site": 14,
+    "recreation/garden": 1,
+    "recreation/golf_course": 2,
+    "recreation/picnic_site": 5,
+    "recreation/pitch": 3,
+    "recreation/playground": 1,
+    "recreation/recreation-site": 4,
+    "recreation/sports_centre": 3,
+    "recreation/viewpoint": 86,
+    "transport/aeroway:aerodrome": 1,
+    "transport/aeroway:helipad": 2,
+    "transport/aeroway:runway": 1,
+    "transport/aeroway:taxiway": 16,
+    "transport/bike:cycleway": 120,
+    "transport/bus_stop": 1,
+    "transport/halt": 2,
+    "transport/pier": 34,
+    "transport/rail:abandoned": 8,
+    "transport/rail:disused": 21,
+    "transport/rail:rail": 104,
+    "transport/station": 1,
+    "transport/trail:path": 2688,
+    "transport/trail:steps": 67,
+    "transport/trail:track": 643,
+    "transport/transit:platform": 238,
+    "transport/transit:station": 3,
+    "transport/transit:stop_position": 1
+   },
+   "sources": [
+    {
+     "source": "OpenStreetMap via Overpass",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.CWB_FLOODPLAINS_BC_AREA_SVW",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 6
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_PARK_ECORES_PA_SVW",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 9
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_RECREATION_POLY_SVW",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 14
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_FIRE_POLYS_SP",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 40
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 2
+    }
+   ]
+  },
+  {
+   "slug": "smothered-kiln",
+   "file": "data/smothered-kiln.json",
+   "bytes": 29893,
+   "bbox": [
+    55.25,
+    -130.05,
+    55.65,
+    -129.3
+   ],
+   "origin": {
+    "lat": 55.42,
+    "lon": -129.8
+   },
+   "counts": {
+    "transport": 8,
+    "boundary": 39,
+    "hydro": 6,
+    "recreation": 1,
+    "hazards": 9
+   },
+   "kinds": {
+    "boundary/aboriginal_lands": 5,
+    "boundary/administrative:2": 1,
+    "boundary/administrative:4": 1,
+    "boundary/administrative:6": 2,
+    "boundary/administrative:8": 7,
+    "boundary/nature_reserve": 17,
+    "boundary/school-district": 6,
+    "hazards/adit": 1,
+    "hazards/quarry": 8,
+    "hydro/glacier": 6,
+    "recreation/viewpoint": 1,
+    "transport/aeroway:aerodrome": 1,
+    "transport/pier": 4,
+    "transport/trail:track": 3
+   },
+   "sources": [
+    {
+     "source": "OpenStreetMap via Overpass",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_RECREATION_POLY_SVW",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 2
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_FIRE_POLYS_SP",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 14
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 2
+    }
+   ]
+  }
+ ],
+ "catalogueSurvey": {
+  "transport": {
+   "catalogue_in_jurisdictions": 139,
+   "unrestricted_verified": 115,
+   "restricted_or_unclear": 24,
+   "restricted_examples": [
+    {
+     "id": "bc-databc-adm-container-trucking-zns-sp",
+     "title": "BC \u2014 Container Trucking Zones",
+     "category": "transport",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-econ-customs-ports-of-entry-sp",
+     "title": "BC \u2014 Customs Ports of Entry",
+     "category": "transport",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-dra-dgtl-road-atlas-mpar-sp",
+     "title": "BC \u2014 Digital Road Atlas (DRA) - Master Partially-Attributed Roads",
+     "category": "transport",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-traffic-icbc-reported-crashes",
+     "title": "ICBC Reported Crashes (crash locations and counts)",
+     "category": "transport",
+     "license": "Open Data Licence for ICBC Information",
+     "licenseStatus": "unverified",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-or-metro-streets",
+     "title": "Streets \u2014 Oregon Metro RLIS",
+     "category": "transportation",
+     "license": "Oregon Metro (copyright as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-nv-ndot-nevada-routes",
+     "title": "Nevada Routes (NDOT)",
+     "category": "transportation",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-nv-ndot-state-maintained-routes",
+     "title": "Nevada Routes: State Maintained (NDOT)",
+     "category": "transportation",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-nv-ndot-roads-major",
+     "title": "Nevada Major Roads (DCNR BaseLayers)",
+     "category": "transportation",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-nv-ndot-roads-local",
+     "title": "Nevada Local Roads (DCNR BaseLayers)",
+     "category": "transportation",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-nv-ndot-roads-unimproved",
+     "title": "Nevada Unimproved Roads (DCNR BaseLayers)",
+     "category": "transportation",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-nv-washoe-county-roads",
+     "title": "Washoe County Roads",
+     "category": "transportation",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-ut-ugrc-roads",
+     "title": "Utah Roads (UGRC SGID)",
+     "category": "transportation",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    }
+   ]
+  },
+  "civic": {
+   "catalogue_in_jurisdictions": 6,
+   "unrestricted_verified": 3,
+   "restricted_or_unclear": 3,
+   "restricted_examples": [
+    {
+     "id": "contacts-bc-school-contacts",
+     "title": "BC schools: public contacts, principals and published locations",
+     "category": "schools",
+     "license": "Locations: Open Government Licence \u2013 British Columbia. Public institutional contact facts: Province of British Columbia directory; original publisher terms apply.",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "statcan-odef",
+     "title": "Educational facilities \u2014 Statistics Canada ODEF v3.0.1",
+     "category": "schools",
+     "license": "Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada)",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "contacts-bc-school-districts",
+     "title": "BC school districts: public offices and professional role contacts",
+     "category": "schools",
+     "license": "Public institutional and professional contact facts from the Province of British Columbia directory; original publisher terms apply. The separate boundary dataset licence does not apply automatically to these contacts.",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    }
+   ]
+  },
+  "recreation": {
+   "catalogue_in_jurisdictions": 43,
+   "unrestricted_verified": 30,
+   "restricted_or_unclear": 13,
+   "restricted_examples": [
+    {
+     "id": "bc-crown-tenures-live",
+     "title": "British Columbia Crown land tenures and applications",
+     "category": "recreation",
+     "license": "Open Government Licence - British Columbia",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-protected-conserved-areas",
+     "title": "Canadian Protected and Conserved Areas Database",
+     "category": "recreation",
+     "license": "Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "bc-dnv-parks-live",
+     "title": "North Vancouver District parks and amenity counts",
+     "category": "recreation",
+     "license": "Open Government Licence - North Vancouver",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "bc-databc-clab-national-parks",
+     "title": "BC \u2014 National Parks of Canada within British Columbia",
+     "category": "recreation",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-ften-rec-trails-svw",
+     "title": "BC \u2014 Recreation Trails Subset - Information Purposes Only",
+     "category": "recreation",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "us-nv-ndow-wildlife-management-areas",
+     "title": "Nevada Wildlife Management Areas (NDOW)",
+     "category": "parks",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-ut-ugrc-trails-pathways",
+     "title": "Utah Trails and Pathways (UGRC SGID)",
+     "category": "parks",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-ut-ugrc-golf-courses",
+     "title": "Utah Golf Courses (UGRC SGID)",
+     "category": "parks",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-ut-ugrc-local-parks",
+     "title": "Utah Local Parks (UGRC SGID)",
+     "category": "parks",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-ut-ugrc-state-parks",
+     "title": "Utah State Parks (UGRC SGID)",
+     "category": "parks",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-id-idpr-recreation-routes",
+     "title": "Idaho Recreation Routes (IDPR)",
+     "category": "parks",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-id-idpr-parks-facilities",
+     "title": "Idaho State Parks & Facilities (IDPR)",
+     "category": "parks",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    }
+   ]
+  },
+  "hazards": {
+   "catalogue_in_jurisdictions": 51,
+   "unrestricted_verified": 35,
+   "restricted_or_unclear": 16,
+   "restricted_examples": [
+    {
+     "id": "ca-nfdb-large-fires",
+     "title": "Large-fire historical point locations \u2014 fallback",
+     "category": "fire",
+     "license": "Open Government Licence \u2014 Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-nbac-fire-perimeters",
+     "title": "Canada historical burned-area polygons \u2014 NBAC",
+     "category": "fire",
+     "license": "Open Government Licence \u2014 Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-mtbs-burned-boundaries",
+     "title": "MTBS historical burned-area boundaries \u2014 all published years",
+     "category": "fire",
+     "license": "USFS/USGS MTBS public data; unrestricted use with proper source acknowledgement",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "bc-databc-veg-burn-severity-sp",
+     "title": "BC \u2014 Fire Burn Severity - Historical",
+     "category": "fire",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-prot-bans-and-prohibitions-sp",
+     "title": "BC Wildfire Bans and Prohibitions",
+     "category": "fire",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-prot-fuel-treatments-sp",
+     "title": "BC Wildfire CRI Fuel Treatments",
+     "category": "fire",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-drp-mof-fire-centres-sp",
+     "title": "BC Wildfire Fire Centres",
+     "category": "fire",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-prot-fuel-type-sp",
+     "title": "BC Wildfire Fire Fuel Types - Public",
+     "category": "fire",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-prot-psta-fire-threat-rtg-sp",
+     "title": "BC Wildfire PSTA Fire Threat Rating",
+     "category": "fire",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-prot-wui-risk-class-sp",
+     "title": "BC Wildfire Wildland Urban Interface Risk Class",
+     "category": "fire",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "ca-cwfis-hotspots-last24h-live",
+     "title": "Satellite fire hotspots, last 24 hours (CWFIS)",
+     "category": "fire",
+     "license": "Open Government Licence \u2014 Canada",
+     "licenseStatus": "unverified",
+     "distributionRestricted": null
+    },
+    {
+     "id": "intl-nasa-firms-viirs-hotspots-live",
+     "title": "Satellite thermal hotspots and fire activity, last 7 days (NASA FIRMS VIIRS via Esri Living Atlas)",
+     "category": "fire",
+     "license": "Esri Master License Agreement (Living Atlas item). NASA FIRMS source data have no use restrictions with citation.",
+     "licenseStatus": "not-open",
+     "distributionRestricted": true
+    }
+   ]
+  },
+  "landuse": {
+   "catalogue_in_jurisdictions": 90,
+   "unrestricted_verified": 57,
+   "restricted_or_unclear": 33,
+   "restricted_examples": [
+    {
+     "id": "bc-vancouver-zoning",
+     "title": "Vancouver zoning districts \u2014 complete published municipal layer",
+     "category": "zoning",
+     "license": "Open Government Licence \u2014 Vancouver",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "bc-prince-george-zoning-live",
+     "title": "Prince George zoning - Bylaw 7850",
+     "category": "zoning",
+     "license": "Open Government License - City of Prince George (version 2.0)",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "bc-surrey-zoning-live",
+     "title": "Surrey zoning boundaries \u2014 official monthly open-data release",
+     "category": "zoning",
+     "license": "Open Government License \u2013 City of Surrey",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-bc-surrey-indexed-layer-237",
+     "title": "Surrey Official community plan \u2014 indexed candidate",
+     "category": "zoning",
+     "license": "Item-specific terms unverified",
+     "licenseStatus": null,
+     "distributionRestricted": true
+    },
+    {
+     "id": "ca-bc-surrey-indexed-layer-239",
+     "title": "Surrey Zoning \u2014 indexed candidate",
+     "category": "zoning",
+     "license": "Item-specific terms unverified",
+     "licenseStatus": null,
+     "distributionRestricted": true
+    },
+    {
+     "id": "yt-whitehorse-zoning",
+     "title": "Whitehorse zoning bylaw and schedules",
+     "category": "zoning",
+     "license": "No open-data licence verified; link to the authority and confirm reuse rights before redistribution.",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "yt-community-zoning-full",
+     "title": "Yukon community zoning \u2014 full published territorial collection",
+     "category": "zoning",
+     "license": "Open Government Licence \u2014 Yukon",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-king-zoning-unincorporated",
+     "title": "King County Zoning \u2014 Unincorporated Areas",
+     "category": "zoning",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-seattle-zoning-detail",
+     "title": "Current Land Use Zoning Detail \u2014 City of Seattle",
+     "category": "zoning",
+     "license": "City of Seattle (copyright as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-or-metro-rlis-zoning",
+     "title": "Zoning \u2014 Oregon Metro RLIS",
+     "category": "zoning",
+     "license": "Oregon Metro (copyright as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-ca-los-angeles-generalized-zoning",
+     "title": "Generalized Zoning \u2014 City of Los Angeles",
+     "category": "zoning",
+     "license": "City of Los Angeles (public data as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-ca-los-angeles-general-plan-land-use",
+     "title": "General Plan Land Use \u2014 City of Los Angeles",
+     "category": "zoning",
+     "license": "City of Los Angeles (public data as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    }
+   ]
+  },
+  "parcels-addresses": {
+   "catalogue_in_jurisdictions": 55,
+   "unrestricted_verified": 0,
+   "restricted_or_unclear": 55,
+   "restricted_examples": [
+    {
+     "id": "us-wa-watech-current-parcels-2026",
+     "title": "Washington Statewide Parcels 2026 \u2014 WaTech Current_Parcels",
+     "category": "parcels",
+     "license": "Washington Technology Solutions (WaTech), Washington State Counties (copyright as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-spokane-parcel",
+     "title": "Spokane County Tax Parcels",
+     "category": "parcels",
+     "license": "Spokane County GIS, City of Spokane GIS (copyright as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-pierce-parcels-regional",
+     "title": "Pierce County Parcels \u2014 via Sound Transit Regional Parcels",
+     "category": "parcels",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-snohomish-parcels-regional",
+     "title": "Snohomish County Parcels \u2014 via Sound Transit Regional Parcels",
+     "category": "parcels",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-seattle-city-property-parcels",
+     "title": "City of Seattle \u2014 City Property Parcels",
+     "category": "parcels",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-dnr-ocio-county-tax-parcels",
+     "title": "Washington Statewide Parcels \u2014 WA DNR mirror of WaTech Current_Parcels",
+     "category": "parcels",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-wdfw-locators-parcel-owner",
+     "title": "Washington Statewide Parcels \u2014 WDFW mirror of WaTech Current_Parcels",
+     "category": "parcels",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-dnr-managed-land-parcels",
+     "title": "DNR Managed Land Parcels \u2014 WA DNR Cadastre OpenData",
+     "category": "parcels",
+     "license": "Washington State Department of Natural Resources (DNR) (copyright as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-or-metro-rlis-taxlots-public",
+     "title": "Taxlots (Public) \u2014 Oregon Metro RLIS",
+     "category": "parcels",
+     "license": "Oregon Metro (copyright as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-ca-los-angeles-parcels",
+     "title": "Parcels \u2014 City of Los Angeles",
+     "category": "parcels",
+     "license": "City of Los Angeles (public data as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-ca-orange-county-parcels",
+     "title": "Parcels \u2014 Orange County (OC Survey)",
+     "category": "parcels",
+     "license": "Orange County (public data as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-ca-alameda-county-parcel-boundaries",
+     "title": "Parcel Boundaries \u2014 Alameda County (ACCWP)",
+     "category": "parcels",
+     "license": "Alameda County (public data as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    }
+   ]
+  },
+  "hydro": {
+   "catalogue_in_jurisdictions": 27,
+   "unrestricted_verified": 27,
+   "restricted_or_unclear": 0,
+   "restricted_examples": []
+  },
+  "boundary": {
+   "catalogue_in_jurisdictions": 184,
+   "unrestricted_verified": 84,
+   "restricted_or_unclear": 100,
+   "restricted_examples": [
+    {
+     "id": "ca-fcsi-status",
+     "title": "Federal Contaminated Sites Inventory \u2014 all Canadian records with valid coordinates",
+     "category": "land-status",
+     "license": "Open Government Licence \u2014 Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "bc-databc-trim-ebm-buildings",
+     "title": "BC \u2014 Buildings - TRIM Enhanced Base Map (EBM)",
+     "category": "land-status",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-site-env-rmdtn-sites-svw",
+     "title": "BC \u2014 Environmental Remediation Sites",
+     "category": "land-status",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "work-engines-infra-engine-data-parks",
+     "title": "BC parks and protected areas",
+     "category": "land-status",
+     "license": "Open Government Licence \u2013 British Columbia",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "work-engines-infra-engine-data-indian-reserves",
+     "title": "BC reserve boundaries \u2014 administrative context",
+     "category": "land-status",
+     "license": "Open Government Licence \u2013 British Columbia",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "bc-site-registry",
+     "title": "British Columbia site registry",
+     "category": "land-status",
+     "license": "No open-data licence verified; link to the authority and confirm reuse rights before redistribution.",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-land-cover-2020",
+     "title": "Canada 2020 land cover \u2014 greenfield/brownfield screening context",
+     "category": "land-status",
+     "license": "Open Government Licence \u2014 Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "nrcan-landcover-2020",
+     "title": "Canada land cover \u2014 2020 (30 m)",
+     "category": "land-status",
+     "license": "Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada)",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-watech-urban-growth-areas-2026",
+     "title": "Washington City Limits and Urban Growth Areas 2026 \u2014 WaTech",
+     "category": "boundaries",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-wdfw-game-management-units",
+     "title": "Washington Game Management Units \u2014 WDFW",
+     "category": "boundaries",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-wdfw-regions",
+     "title": "Washington WDFW Regions",
+     "category": "boundaries",
+     "license": "n/a",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    },
+    {
+     "id": "us-wa-dnr-cadastre-boundaries",
+     "title": "WA Boundaries \u2014 WA DNR Cadastre OpenData",
+     "category": "boundaries",
+     "license": "Washington State Department of Natural Resources (DNR) (copyright as stated in the layer document)",
+     "licenseStatus": "n/a",
+     "distributionRestricted": null
+    }
+   ]
+  },
+  "agriculture": {
+   "catalogue_in_jurisdictions": 34,
+   "unrestricted_verified": 20,
+   "restricted_or_unclear": 14,
+   "restricted_examples": [
+    {
+     "id": "ca-farm-cattle2021-divisions",
+     "title": "Cattle inventories and reporting farms \u2014 Census 2021",
+     "category": "agriculture",
+     "license": "Statistics Canada Open Licence; reused AAFC boundary adaptation: Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-farm-capital2021-divisions",
+     "title": "Farm capital and land/building values \u2014 Census 2021",
+     "category": "agriculture",
+     "license": "Statistics Canada Open Licence; reused AAFC boundary adaptation: Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-farm-land-use2021-divisions",
+     "title": "Farm land use, cropland and pasture \u2014 Census 2021",
+     "category": "agriculture",
+     "license": "Statistics Canada Open Licence; reused AAFC boundary adaptation: Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-farm-expenses2020-divisions",
+     "title": "Farm operating expenses \u2014 2020 (Census 2021)",
+     "category": "agriculture",
+     "license": "Statistics Canada Open Licence; reused AAFC boundary adaptation: Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-farm-revenues2020-divisions",
+     "title": "Farm operating revenues \u2014 2020 (Census 2021)",
+     "category": "agriculture",
+     "license": "Statistics Canada Open Licence; reused AAFC boundary adaptation: Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-farm-farm-size2021-divisions",
+     "title": "Farms by total farm-area class \u2014 Census 2021",
+     "category": "agriculture",
+     "license": "Statistics Canada Open Licence; reused AAFC boundary adaptation: Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-farm-land-inputs2020-divisions",
+     "title": "Irrigation, fertilizer and other farm land inputs \u2014 2020 (Census 2021)",
+     "category": "agriculture",
+     "license": "Statistics Canada Open Licence; reused AAFC boundary adaptation: Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-farm-other-livestock2021-divisions",
+     "title": "Other farmed livestock inventories and reporting farms \u2014 Census 2021",
+     "category": "agriculture",
+     "license": "Statistics Canada Open Licence; reused AAFC boundary adaptation: Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-farm-pigs2021-divisions",
+     "title": "Pig inventories and reporting farms \u2014 Census 2021",
+     "category": "agriculture",
+     "license": "Statistics Canada Open Licence; reused AAFC boundary adaptation: Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-farm-sheep2021-divisions",
+     "title": "Sheep inventories and reporting farms \u2014 Census 2021",
+     "category": "agriculture",
+     "license": "Statistics Canada Open Licence; reused AAFC boundary adaptation: Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "bc-agricultural-land-reserve-live",
+     "title": "BC Agricultural Land Reserve polygons",
+     "category": "agriculture",
+     "license": "Open Government Licence - British Columbia",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "bc-databc-oats-alr-applications-svw",
+     "title": "BC \u2014 ALR Applications (Spatial View)",
+     "category": "agriculture",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    }
+   ]
+  },
+  "historic": {
+   "catalogue_in_jurisdictions": 21,
+   "unrestricted_verified": 19,
+   "restricted_or_unclear": 2,
+   "restricted_examples": [
+    {
+     "id": "bc-databc-raad-culture-areas-sp",
+     "title": "BC \u2014 Archaeological Culture Areas",
+     "category": "heritage",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-hist-historic-environmnt-pa-sv",
+     "title": "BC \u2014 Historic Places Spatial Layer (Public View)",
+     "category": "heritage",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    }
+   ]
+  },
+  "environment": {
+   "catalogue_in_jurisdictions": 261,
+   "unrestricted_verified": 213,
+   "restricted_or_unclear": 48,
+   "restricted_examples": [
+    {
+     "id": "ca-conserved-terrestrial2025-provinces",
+     "title": "Canada terrestrial conservation extent by province and territory \u2014 2025",
+     "category": "ecology",
+     "license": "Open Government Licence \u2013 Canada; reused provincial geometry retains separate provenance",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-farm-poultry2021-divisions",
+     "title": "Farm poultry inventories and reporting farms \u2014 Census 2021",
+     "category": "ecology",
+     "license": "Statistics Canada Open Licence; reused AAFC boundary adaptation: Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-critical-habitat-final-live",
+     "title": "Canada terrestrial critical habitat - final recovery documents",
+     "category": "ecology",
+     "license": "Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "ca-critical-habitat-proposed-live",
+     "title": "Canada terrestrial critical habitat - proposed recovery documents",
+     "category": "ecology",
+     "license": "Open Government Licence - Canada",
+     "licenseStatus": null,
+     "distributionRestricted": null
+    },
+    {
+     "id": "bc-databc-bcts-blocks-cprp-sp",
+     "title": "BC \u2014 BCTS Cut Permit / Road Permit Regulation - Blocks",
+     "category": "forestry",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-bcts-operating-areas-sp",
+     "title": "BC \u2014 BCTS Operating Areas",
+     "category": "forestry",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-fadm-tfl-all-sp",
+     "title": "BC \u2014 FADM - Tree Farm License Current View (TFL)",
+     "category": "forestry",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-fom-cutblock-sp",
+     "title": "BC \u2014 Forest Operations Map (FOM) - Cutblocks",
+     "category": "forestry",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-ften-road-section-lines-svw",
+     "title": "BC \u2014 Forest Tenure Road Section Lines",
+     "category": "forestry",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-veg-consolidated-cut-blocks-sp",
+     "title": "BC \u2014 Harvested Areas of BC (Consolidated Cutblocks)",
+     "category": "forestry",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-ogsr-priority-def-area-cur-sp",
+     "title": "BC \u2014 Old Growth Technical Advisory Panel (TAP) - Priority Deferral Areas - Current View",
+     "category": "forestry",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    },
+    {
+     "id": "bc-databc-pest-infest-current-poly",
+     "title": "BC \u2014 Pest Infestation Polygons - Current",
+     "category": "forestry",
+     "license": "Access Only",
+     "licenseStatus": "verified",
+     "distributionRestricted": true
+    }
+   ]
+  }
+ }
+}
