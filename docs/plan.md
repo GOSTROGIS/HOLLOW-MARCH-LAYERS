@@ -21,63 +21,63 @@ residential rings). Polygons publish as simplified closed rings.
 
 ## Inventory by theme
 
-### transport — 34881 features
+### transport — 39566 features
 
-Kinds: trail:track 14289, trail:path 6169, transit:platform 3529, bike:cycleway 3528, rail:rail 1883, pier 1552, transit:stop_position 1086, trail:steps 705, aeroway:taxiway 692, rail:abandoned 382, rail:light_rail 201, rail:disused 182, trail-catalogue 164, transit:station 87, rail:tram 62, tram_stop 52, bus_stop 52, aeroway:runway 51, aeroway:helipad 49, station 46, ferry-route 38, aeroway:aerodrome 25, aeroway:apron 17, taxi 14, subway_entrance 14, aeroway:terminal 6, halt 2, ferry_terminal 2, bus_station 1, rail:funicular 1
+Kinds: trail:track 16982, trail:path 7271, bike:cycleway 3545, transit:platform 3456, rail:rail 2216, pier 1927, transit:stop_position 1102, trail:steps 748, aeroway:taxiway 697, rail:abandoned 441, rail:light_rail 201, rail:disused 181, trail-catalogue 164, aeroway:helipad 112, transit:station 92, rail:tram 62, aeroway:runway 57, tram_stop 52, bus_stop 52, station 49, ferry-route 38, aeroway:aerodrome 33, aeroway:apron 26, trail:bridleway 17, taxi 14, subway_entrance 14, aeroway:terminal 8, halt 5, ferry_terminal 2, bus_station 1, rail:funicular 1
 
 Repurposing: Rail beds and ferry routes become caravan/iron roads and crossing quests; transit stops become wayshrines and fast-travel posts; trails/bike paths become hunter paths and smuggler cuts; aerodromes become rookery flats / balloon yards; piers and marinas become faction docks.
 
-### civic — 2415 features
+### civic — 2659 features
 
-Kinds: place_of_worship 500, school 306, dentist 206, clinic 162, government 134, social_facility 118, healthcare:alternative 100, doctors 95, post_office 88, pharmacy 88, community_centre 74, theatre 73, library 71, kindergarten 60, fire_station 57, healthcare:physiotherapist 42, police 29, healthcare:psychotherapist 22, healthcare:counselling 21, hospital 19, healthcare:optometrist 17, arts_centre 17, townhall 16, college 15, university 13, courthouse 12, healthcare:yes 10, healthcare:rehabilitation 9, healthcare:laboratory 7, healthcare:clinic 6, healthcare:blood_donation 4, healthcare:audiologist 3, healthcare:centre 3, healthcare:hospice 2, healthcare:speech_therapist 2, healthcare:dentist 2, healthcare:doctor 2, healthcare:occupational_therapist 2, healthcare:massage_therapist 1, healthcare:podiatrist 1, healthcare:pharmacy 1, healthcare:occupational_therapist; physiotherapist 1, healthcare:hospital 1, healthcare:electrologist 1, healthcare:nutritional_therapist 1, healthcare:nutrition_counseling 1
+Kinds: place_of_worship 541, school 352, dentist 207, clinic 171, government 151, social_facility 124, post_office 105, healthcare:alternative 100, pharmacy 96, doctors 95, community_centre 88, fire_station 88, library 82, theatre 77, kindergarten 61, healthcare:physiotherapist 42, police 38, townhall 32, hospital 25, healthcare:psychotherapist 22, healthcare:counselling 21, healthcare:optometrist 18, arts_centre 17, college 16, courthouse 13, university 13, healthcare:yes 11, healthcare:rehabilitation 10, healthcare:laboratory 7, healthcare:clinic 6, healthcare:blood_donation 4, healthcare:audiologist 3, healthcare:centre 3, healthcare:hospice 2, public_building 2, healthcare:speech_therapist 2, healthcare:dentist 2, healthcare:doctor 2, healthcare:occupational_therapist 2, healthcare:massage_therapist 1, healthcare:podiatrist 1, healthcare:pharmacy 1, healthcare:occupational_therapist; physiotherapist 1, healthcare:hospital 1, healthcare:electrologist 1, healthcare:nutritional_therapist 1, healthcare:nutrition_counseling 1
 
 Repurposing: Schools become scriptoria and faction academies; hospitals/clinics become hospices (healing, plague quests); fire/police become watch houses; libraries become lore vaults; places of worship become shrines with rite mechanics; townhalls/courthouses become court seats for faction law.
 
-### recreation — 3036 features
+### recreation — 4116 features
 
-Kinds: swimming_pool 666, pitch 587, park 483, viewpoint 277, playground 259, attraction 144, picnic_site 143, camp_site 118, garden 92, beach 67, sports_centre 67, track 47, marina 38, golf_course 18, stadium 12, recreation-site 12, dog_park 4, ice_rink 2
+Kinds: pitch 802, swimming_pool 725, park 606, playground 357, viewpoint 349, recreation-site 212, camp_site 198, picnic_site 169, beach 159, attraction 135, garden 123, sports_centre 100, track 77, marina 44, golf_course 27, stadium 12, ice_rink 12, dog_park 9
 
 Repurposing: Parks/pitches/playgrounds become commons, muster fields, and festival grounds; beaches become landing/stranding sites; viewpoints become lookout towers; campsites become rest camps with ambush tables.
 
-### hazards — 953 features
+### hazards — 2209 features
 
-Kinds: quarry 329, mineshaft 140, fire-ignition 139, brownfield 113, adit 109, wildfire-perimeter 47, volcano 22, fire-history 15, hazard:school_zone 11, hazard:dangerous_junction 7, floodplain 6, flood-hazard 3, hazard:road_narrows 3, hazard:hiking 2, hazard:rattlesnakes 2, hazard:flooding 2, hazard:yes 1, hazard:illegal_crossing 1, hazard:contamination 1
+Kinds: wildfire-perimeter 1224, quarry 376, fire-ignition 139, mineshaft 137, brownfield 128, adit 117, volcano 22, fire-history 15, floodplain 14, hazard:school_zone 11, hazard:dangerous_junction 7, flood-hazard 3, hazard:contamination 3, hazard:road_narrows 3, hazard:hiking 2, hazard:rattlesnakes 2, hazard:flooding 2, hazard:yes 1, hazard:landslide 1, mine 1, hazard:illegal_crossing 1
 
 Repurposing: Floodplains/hazard zones become drowned ground with seasonal water; wildfire perimeters become burn scars with ash resources; quarries/mineshafts/adits become delve entrances; brownfields become blighted ground.
 
-### landuse — 3795 features
+### landuse — 5029 features
 
-Kinds: residential 1474, retail 513, commercial 437, forest 412, industrial 239, construction 199, grass 170, religious 130, meadow 91, recreation_ground 76, military 26, railway 16, landfill 5, education 4, depot 2, institutional 1
+Kinds: residential 2069, retail 592, commercial 499, forest 461, grass 410, industrial 364, construction 215, religious 138, meadow 112, recreation_ground 103, military 26, landfill 16, railway 16, education 4, institutional 2, depot 2
 
 Repurposing: Zoning/land-use rings become district character (residential rows, industrial yards, military ground) driving spawn tables, prices, and faction territory claims.
 
-### agriculture — 395 features
+### agriculture — 754 features
 
-Kinds: orchard 163, farmland 148, plant_nursery 38, farmyard 28, greenhouse_horticulture 12, vineyard 6
+Kinds: farmland 461, orchard 167, farmyard 62, plant_nursery 38, greenhouse_horticulture 20, vineyard 6
 
 Repurposing: Farmland/orchards/vineyards become tithe fields, harvest events, and food-supply nodes factions fight over.
 
-### cemetery — 55 features
+### cemetery — 97 features
 
-Kinds: cemetery 55
+Kinds: cemetery 97
 
 Repurposing: Graveyards become burial grounds: undead spawns, grave-goods loot, mourner NPCs, consecration quests.
 
-### historic — 898 features
+### historic — 1036 features
 
-Kinds: memorial 197, mine 112, monument 84, museum 69, maritime 61, yes 51, ruins 49, mine_shaft 43, building 42, gallery 37, military 26, boundary_stone 13, alley 13, fort 11, heritage 11, cannon 10, tomb 8, archaeological_site 7, wreck 5, district 5, house 5, milestone 5, lighthouse 4, ship 3, church 3, historic-trail 2, shelter 2, school 2, naval 2, minecart 2, railway_car 1, aircraft 1, locomotive 1, commercial 1, hotel 1, hospital 1, place_of_worship 1, chimney 1, anchor 1, aqueduct 1, Ranch 1, truck 1, crane 1, tractor 1
+Kinds: memorial 200, mine 116, monument 89, museum 82, building 76, maritime 61, ruins 57, yes 53, mine_shaft 44, gallery 41, military 26, archaeological_site 24, road 22, boundary_stone 13, alley 13, fort 11, heritage 11, path 11, cannon 10, tomb 8, milestone 6, wreck 5, district 5, house 5, ship 4, lighthouse 4, train_station 3, railway_car 3, historic-trail 3, church 3, shelter 2, tower 2, heritage-area 2, school 2, naval 2, minecart 2, railway_station 1, aircraft 1, locomotive 1, logging_equipment 1, commercial 1, hotel 1, hospital 1, place_of_worship 1, chimney 1, anchor 1, aqueduct 1, Ranch 1, truck 1, crane 1, tractor 1
 
 Repurposing: Historic sites/trails/heritage areas become ruins, relic hunts, and named lore locations with original inhabitants.
 
-### hydro — 922 features
+### hydro — 1000 features
 
-Kinds: spring 812, waterfall 57, cave_entrance 23, glacier 17, hot_spring 12, geyser 1
+Kinds: spring 812, waterfall 132, cave_entrance 26, glacier 16, hot_spring 13, geyser 1
 
 Repurposing: Springs/hot springs become healing wells; waterfalls become power/ritual sites; glaciers become rime hazards and meltwater sources.
 
-### boundary — 1431 features
+### boundary — 1865 features
 
-Kinds: nature_reserve 637, administrative:8 278, protected_area 220, administrative:10 97, administrative:6 77, aboriginal_lands 54, political 27, school-district 16, administrative:4 12, administrative:2 8, protected-area 5
+Kinds: nature_reserve 746, administrative:8 282, aboriginal_lands 250, protected_area 222, protected-area 108, administrative:10 97, political 61, administrative:6 58, school-district 25, administrative 8, administrative:4 5, national_park 2, administrative:2 1
 
 Repurposing: Admin/protected/school-district lines become faction borders, toll crossings, sanctuary ground, and contested marches.
 
@@ -88,14 +88,18 @@ Repurposing: Admin/protected/school-district lines become faction borders, toll 
 | anchor-field | 337915 | 4408 | 244 | 122 | 7 | 39 | 0 | 0 | 46 | 1 | 139 |
 | blind-serai | 234981 | 951 | 13 | 49 | 29 | 1 | 0 | 0 | 5 | 221 | 17 |
 | cairnmarket | 82201 | 255 | 8 | 14 | 157 | 0 | 0 | 0 | 11 | 0 | 33 |
-| cinderward | 352021 | 1741 | 43 | 43 | 47 | 8 | 5 | 0 | 35 | 4 | 125 |
+| cinderward | 524906 | 1694 | 110 | 281 | 273 | 294 | 15 | 13 | 50 | 4 | 85 |
+| court-common | 374562 | 551 | 28 | 135 | 364 | 106 | 18 | 1 | 6 | 1 | 58 |
 | dunmire-ferry | 201389 | 1196 | 18 | 3 | 2 | 2 | 0 | 0 | 9 | 0 | 17 |
 | ebb-strand | 55244 | 371 | 37 | 21 | 0 | 2 | 0 | 0 | 6 | 1 | 9 |
+| far-mile | 328236 | 541 | 33 | 84 | 327 | 88 | 38 | 7 | 4 | 4 | 109 |
 | gloamharbor | 283202 | 1499 | 115 | 210 | 4 | 275 | 5 | 4 | 102 | 0 | 264 |
 | hollow-abbey | 152493 | 217 | 70 | 207 | 4 | 257 | 333 | 16 | 5 | 1 | 12 |
-| howe-sound | 479893 | 3951 | 25 | 158 | 27 | 18 | 0 | 0 | 23 | 44 | 62 |
+| howe-sound | 548455 | 3921 | 47 | 310 | 80 | 262 | 0 | 2 | 41 | 43 | 103 |
 | innermost-village | 148268 | 795 | 10 | 19 | 3 | 0 | 0 | 1 | 11 | 1 | 98 |
+| last-bed | 495124 | 2640 | 70 | 411 | 153 | 455 | 289 | 12 | 23 | 48 | 156 |
 | mirror-salt | 116162 | 460 | 20 | 36 | 3 | 76 | 0 | 1 | 10 | 21 | 11 |
+| ninth-mile | 296899 | 1030 | 24 | 60 | 133 | 55 | 4 | 7 | 72 | 26 | 110 |
 | pale-measure | 563762 | 4592 | 869 | 883 | 67 | 748 | 19 | 14 | 187 | 12 | 136 |
 | rime-lantern | 85363 | 542 | 29 | 24 | 2 | 5 | 0 | 0 | 11 | 5 | 49 |
 | salt-watch | 254507 | 837 | 8 | 17 | 29 | 68 | 19 | 1 | 90 | 69 | 6 |
