@@ -49,15 +49,15 @@ Kinds: flood 11123, contaminated 2226, fire-ignition 1709, fire-threat 1577, wil
 
 Repurposing: Flood zones become drowned ground with seasonal water and flood-quest timing; wildfire perimeters and burn severity become burn scars with ash resources and regrowth stages; fuel type/threat/WUI rings become fire-risk ground where camps and sieges can go wrong; quarries/mineshafts/adits become delve entrances; contaminated and remediation sites become blighted ground with sickness, salvage and cleansing quests; fire centres become watch-tower seats.
 
-### landuse — 15342 features
+### landuse — 20711 features
 
-Kinds: zoning 4252, residential 3672, land-plan 1642, zoning-future 964, retail 929, commercial 859, industrial 852, forest 540, grass 498, construction 379, religious 246, recreation_ground 184, meadow 161, landfill 87, military 45, railway 20, education 5, harbour 3, institutional 2, depot 2
+Kinds: zoning 8991, residential 3672, land-plan 1642, zoning-future 964, retail 929, commercial 859, industrial 852, zoning-regional 630, forest 540, grass 498, construction 379, religious 246, recreation_ground 184, meadow 161, landfill 87, military 45, railway 20, education 5, harbour 3, institutional 2, depot 2
 
 Repurposing: Zoning districts proper now drive district character (residential rows, industrial yards, commercial fronts, military ground) for spawn tables, prices, and faction territory claims; future-land-use and land-plan rings become contested development ground factions scheme over.
 
-### agriculture — 2457 features
+### agriculture — 2504 features
 
-Kinds: farmland 1116, alr-application 794, orchard 174, land-reserve 145, farmyard 132, greenhouse_horticulture 45, plant_nursery 44, vineyard 7
+Kinds: farmland 1116, alr-application 794, orchard 174, land-reserve 145, farmyard 132, williamson-act 47, greenhouse_horticulture 45, plant_nursery 44, vineyard 7
 
 Repurposing: Farmland/orchards/vineyards become tithe fields, harvest events, and food-supply nodes factions fight over; the agricultural land reserve becomes protected tithe ground, and ALR applications become enclosure disputes.
 
@@ -73,9 +73,9 @@ Kinds: historic-environment 287, ruins 262, memorial 233, building 152, museum 1
 
 Repurposing: Historic sites/trails/heritage and culture areas become ruins, relic hunts, and named lore locations with original inhabitants.
 
-### hydro — 1086 features
+### hydro — 14735 features
 
-Kinds: spring 814, waterfall 135, glacier 97, cave_entrance 26, hot_spring 13, geyser 1
+Kinds: waterway:stream 12625, spring 814, natural:water 621, waterway:river 339, waterfall 135, glacier 97, natural:bay 57, cave_entrance 26, hot_spring 13, waterway:canal 6, geyser 1, waterway:dam 1
 
 Repurposing: Springs/hot springs become healing wells; waterfalls become power/ritual sites; glaciers become rime hazards and meltwater sources.
 
@@ -95,31 +95,31 @@ Repurposing: Critical habitat becomes protected beast ground; cutblocks and fore
 
 | region | bytes | transport | civic | recreation | hazards | landuse | agriculture | cemetery | historic | hydro | boundary | environment |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| anchor-field | 651080 | 4398 | 686 | 1160 | 340 | 1328 | 21 | 3 | 76 | 1 | 334 | 0 |
+| anchor-field | 796449 | 4398 | 686 | 1160 | 340 | 2734 | 21 | 3 | 76 | 1 | 334 | 0 |
 | blind-serai | 420933 | 1382 | 20 | 135 | 141 | 579 | 4 | 1 | 7 | 222 | 17 | 0 |
-| cairnmarket | 871374 | 257 | 19 | 32 | 8269 | 138 | 0 | 10 | 23 | 0 | 106 | 2 |
+| cairnmarket | 895593 | 257 | 19 | 32 | 8269 | 138 | 0 | 10 | 23 | 295 | 106 | 2 |
 | cinderward | 882542 | 2274 | 110 | 662 | 1656 | 624 | 301 | 13 | 111 | 4 | 85 | 601 |
 | court-common | 414281 | 659 | 28 | 135 | 659 | 106 | 18 | 1 | 6 | 1 | 58 | 0 |
-| dunmire-ferry | 313530 | 1358 | 50 | 65 | 126 | 86 | 3 | 5 | 13 | 0 | 269 | 0 |
+| dunmire-ferry | 891629 | 1358 | 50 | 65 | 126 | 86 | 3 | 5 | 13 | 8357 | 269 | 0 |
 | ebb-strand | 111376 | 412 | 108 | 91 | 70 | 120 | 11 | 3 | 10 | 1 | 12 | 0 |
 | far-mile | 883159 | 625 | 33 | 888 | 1585 | 729 | 353 | 7 | 14 | 4 | 109 | 1298 |
-| gloamharbor | 379303 | 1936 | 115 | 210 | 327 | 275 | 5 | 4 | 102 | 0 | 473 | 0 |
+| gloamharbor | 851704 | 1936 | 115 | 210 | 327 | 918 | 5 | 4 | 102 | 4643 | 473 | 0 |
 | hollow-abbey | 200410 | 437 | 70 | 207 | 97 | 267 | 333 | 16 | 5 | 1 | 12 | 0 |
-| howe-sound | 847206 | 4128 | 47 | 1344 | 977 | 427 | 53 | 2 | 55 | 43 | 103 | 859 |
+| howe-sound | 872213 | 4128 | 47 | 1344 | 977 | 694 | 53 | 2 | 55 | 43 | 103 | 859 |
 | innermost-village | 320772 | 878 | 50 | 80 | 1006 | 68 | 4 | 4 | 15 | 1 | 332 | 0 |
 | last-bed | 547241 | 2846 | 70 | 411 | 572 | 455 | 289 | 12 | 23 | 48 | 156 | 0 |
 | mirror-salt | 167086 | 717 | 20 | 38 | 197 | 76 | 0 | 1 | 10 | 21 | 11 | 0 |
 | ninth-mile | 841514 | 1377 | 24 | 1227 | 1147 | 79 | 40 | 7 | 84 | 26 | 310 | 2077 |
 | pale-measure | 881939 | 6438 | 869 | 883 | 646 | 2649 | 19 | 14 | 187 | 12 | 136 | 0 |
 | rime-lantern | 243437 | 911 | 113 | 133 | 839 | 127 | 1 | 2 | 14 | 6 | 74 | 0 |
-| rushlight-fen | 804915 | 4016 | 394 | 1921 | 874 | 1206 | 800 | 2 | 203 | 0 | 378 | 30 |
+| rushlight-fen | 885106 | 4016 | 394 | 1921 | 874 | 1836 | 800 | 2 | 203 | 354 | 378 | 30 |
 | salt-watch | 329339 | 837 | 8 | 410 | 80 | 68 | 19 | 1 | 90 | 69 | 6 | 0 |
 | sluice-chapel | 844661 | 5711 | 861 | 1106 | 346 | 3411 | 8 | 7 | 201 | 5 | 23 | 0 |
 | smothered-kiln | 429018 | 164 | 0 | 95 | 603 | 420 | 0 | 0 | 2 | 86 | 242 | 530 |
-| unclaimed-fields | 604824 | 2371 | 25 | 109 | 83 | 592 | 6 | 10 | 105 | 222 | 347 | 0 |
+| unclaimed-fields | 700545 | 2371 | 25 | 109 | 83 | 1144 | 53 | 10 | 105 | 222 | 347 | 0 |
 | washhouse-row | 803386 | 5442 | 297 | 1653 | 931 | 1299 | 26 | 2 | 151 | 3 | 347 | 166 |
-| white-meridian | 589037 | 4695 | 46 | 30 | 382 | 96 | 132 | 9 | 162 | 219 | 30 | 0 |
-| white-wells | 425561 | 2288 | 19 | 31 | 272 | 117 | 11 | 3 | 79 | 91 | 16 | 0 |
+| white-meridian | 644238 | 4695 | 46 | 30 | 382 | 788 | 132 | 9 | 162 | 219 | 30 | 0 |
+| white-wells | 546251 | 2288 | 19 | 31 | 272 | 1296 | 11 | 3 | 79 | 91 | 16 | 0 |
 
 ## Catalogue survey (funnel catalogue, region jurisdictions)
 

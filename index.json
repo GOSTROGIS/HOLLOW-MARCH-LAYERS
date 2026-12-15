@@ -8,7 +8,7 @@
   {
    "slug": "anchor-field",
    "file": "data/anchor-field.json",
-   "bytes": 651080,
+   "bytes": 796449,
    "bbox": [
     47.2,
     -122.55,
@@ -22,7 +22,7 @@
    "counts": {
     "recreation": 1160,
     "transport": 4398,
-    "landuse": 1328,
+    "landuse": 2734,
     "boundary": 334,
     "historic": 76,
     "civic": 686,
@@ -113,6 +113,7 @@
     "landuse/religious": 45,
     "landuse/residential": 633,
     "landuse/retail": 140,
+    "landuse/zoning": 1406,
     "recreation/attraction": 32,
     "recreation/beach": 10,
     "recreation/camp_site": 1,
@@ -194,6 +195,13 @@
      "source": "Washington DNR Cadastre Boundaries (ArcGIS)",
      "endpoint": "https://gis.dnr.wa.gov/site3/rest/services/Public_Boundaries/WADNR_PUBLIC_Cadastre_OpenData/MapServer/1",
      "features": 200
+    },
+    {
+     "id": "us-wa-tacoma-zoning-districts",
+     "source": "City of Tacoma Zoning Districts (ArcGIS)",
+     "endpoint": "https://services3.arcgis.com/SCwJH1pD8WSn5T5y/arcgis/rest/services/Zoning_Districts/FeatureServer/0",
+     "features": 7191,
+     "kept": 1400
     }
    ]
   },
@@ -347,7 +355,7 @@
   {
    "slug": "cairnmarket",
    "file": "data/cairnmarket.json",
-   "bytes": 871374,
+   "bytes": 895593,
    "bbox": [
     63.95,
     -139.65,
@@ -367,7 +375,8 @@
     "recreation": 32,
     "hazards": 8269,
     "boundary": 106,
-    "environment": 2
+    "environment": 2,
+    "hydro": 295
    },
    "kinds": {
     "boundary/aboriginal_lands": 88,
@@ -398,6 +407,9 @@
     "historic/memorial": 2,
     "historic/museum": 5,
     "historic/ruins": 1,
+    "hydro/natural:water": 156,
+    "hydro/waterway:river": 3,
+    "hydro/waterway:stream": 136,
     "landuse/forest": 1,
     "landuse/industrial": 5,
     "landuse/land-plan": 53,
@@ -568,6 +580,12 @@
      "source": "Canada Critical Habitat, proposed (ArcGIS)",
      "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/4",
      "features": 1
+    },
+    {
+     "id": "osm-hydro-waterways",
+     "source": "OpenStreetMap waterways and water bodies via Overpass (waterway river/stream/canal/dam, natural water/bay/strait)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 884
     }
    ]
   },
@@ -1274,7 +1292,7 @@
   {
    "slug": "dunmire-ferry",
    "file": "data/dunmire-ferry.json",
-   "bytes": 313530,
+   "bytes": 891629,
    "bbox": [
     46.55,
     -124.1,
@@ -1294,7 +1312,8 @@
     "historic": 13,
     "hazards": 126,
     "cemetery": 5,
-    "agriculture": 3
+    "agriculture": 3,
+    "hydro": 8357
    },
    "kinds": {
     "agriculture/farmland": 3,
@@ -1335,6 +1354,12 @@
     "historic/museum": 4,
     "historic/ship": 1,
     "historic/wreck": 2,
+    "hydro/natural:bay": 21,
+    "hydro/natural:water": 94,
+    "hydro/waterway:canal": 4,
+    "hydro/waterway:dam": 1,
+    "hydro/waterway:river": 232,
+    "hydro/waterway:stream": 8005,
     "landuse/commercial": 4,
     "landuse/construction": 1,
     "landuse/forest": 8,
@@ -1414,6 +1439,12 @@
      "source": "Washington DNR Cadastre Boundaries (ArcGIS)",
      "endpoint": "https://gis.dnr.wa.gov/site3/rest/services/Public_Boundaries/WADNR_PUBLIC_Cadastre_OpenData/MapServer/1",
      "features": 200
+    },
+    {
+     "id": "osm-hydro-waterways",
+     "source": "OpenStreetMap waterways and water bodies via Overpass (waterway river/stream/canal/dam, natural water/bay/strait)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 25071
     }
    ]
   },
@@ -1898,7 +1929,7 @@
   {
    "slug": "gloamharbor",
    "file": "data/gloamharbor.json",
-   "bytes": 379303,
+   "bytes": 851704,
    "bbox": [
     46.09,
     -124.06,
@@ -1916,9 +1947,10 @@
     "historic": 102,
     "civic": 115,
     "hazards": 327,
-    "landuse": 275,
+    "landuse": 918,
     "cemetery": 4,
-    "agriculture": 5
+    "agriculture": 5,
+    "hydro": 4643
    },
    "kinds": {
     "agriculture/plant_nursery": 5,
@@ -1973,6 +2005,11 @@
     "historic/museum": 14,
     "historic/ruins": 9,
     "historic/ship": 1,
+    "hydro/natural:bay": 32,
+    "hydro/natural:water": 245,
+    "hydro/waterway:canal": 1,
+    "hydro/waterway:river": 99,
+    "hydro/waterway:stream": 4266,
     "landuse/commercial": 14,
     "landuse/construction": 1,
     "landuse/education": 1,
@@ -1985,6 +2022,7 @@
     "landuse/religious": 7,
     "landuse/residential": 158,
     "landuse/retail": 22,
+    "landuse/zoning": 643,
     "recreation/attraction": 16,
     "recreation/beach": 20,
     "recreation/camp_site": 4,
@@ -2068,6 +2106,19 @@
      "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
      "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
      "features": 237
+    },
+    {
+     "id": "osm-hydro-waterways",
+     "source": "OpenStreetMap waterways and water bodies via Overpass (waterway river/stream/canal/dam, natural water/bay/strait)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 4645
+    },
+    {
+     "id": "us-or-framework-zoning",
+     "source": "Oregon Framework Zoning, OR_FRAMEWORK (ArcGIS)",
+     "endpoint": "https://services8.arcgis.com/8PAo5HGmvRMlF2eU/arcgis/rest/services/Zoning/FeatureServer/0",
+     "features": 566,
+     "kept": 566
     }
    ]
   },
@@ -2212,7 +2263,7 @@
   {
    "slug": "howe-sound",
    "file": "data/howe-sound.json",
-   "bytes": 847206,
+   "bytes": 872213,
    "bbox": [
     49.615,
     -123.32,
@@ -2227,7 +2278,7 @@
     "transport": 4128,
     "hydro": 43,
     "recreation": 1344,
-    "landuse": 427,
+    "landuse": 694,
     "civic": 47,
     "historic": 55,
     "hazards": 977,
@@ -2305,6 +2356,7 @@
     "landuse/recreation_ground": 5,
     "landuse/residential": 90,
     "landuse/retail": 18,
+    "landuse/zoning": 267,
     "recreation/attraction": 9,
     "recreation/beach": 18,
     "recreation/camp_site": 18,
@@ -2547,6 +2599,13 @@
      "source": "Canada Critical Habitat, final (ArcGIS)",
      "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/3",
      "features": 22
+    },
+    {
+     "id": "bc-squamish-zoning",
+     "source": "District of Squamish Zoning (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/YCM10gnCAvCoAhpj/arcgis/rest/services/Zoning/FeatureServer/31",
+     "features": 487,
+     "kept": 487
     }
    ]
   },
@@ -3860,7 +3919,7 @@
   {
    "slug": "rushlight-fen",
    "file": "data/rushlight-fen.json",
-   "bytes": 804915,
+   "bytes": 885106,
    "bbox": [
     48.99,
     -123.24,
@@ -3875,13 +3934,14 @@
     "transport": 4016,
     "boundary": 378,
     "recreation": 1921,
-    "landuse": 1206,
+    "landuse": 1836,
     "civic": 394,
     "cemetery": 2,
     "agriculture": 800,
     "historic": 203,
     "hazards": 874,
-    "environment": 30
+    "environment": 30,
+    "hydro": 354
    },
    "kinds": {
     "agriculture/alr-application": 206,
@@ -3964,6 +4024,11 @@
     "historic/wayside_shrine": 1,
     "historic/wreck": 1,
     "historic/yes": 3,
+    "hydro/natural:bay": 4,
+    "hydro/natural:water": 126,
+    "hydro/waterway:canal": 1,
+    "hydro/waterway:river": 5,
+    "hydro/waterway:stream": 218,
     "landuse/commercial": 43,
     "landuse/construction": 45,
     "landuse/forest": 59,
@@ -3977,6 +4042,7 @@
     "landuse/religious": 39,
     "landuse/residential": 818,
     "landuse/retail": 86,
+    "landuse/zoning-regional": 630,
     "recreation/attraction": 6,
     "recreation/beach": 13,
     "recreation/camp_site": 2,
@@ -4191,6 +4257,19 @@
      "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
      "features": 58
+    },
+    {
+     "id": "osm-hydro-waterways",
+     "source": "OpenStreetMap waterways and water bodies via Overpass (waterway river/stream/canal/dam, natural water/bay/strait)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 1060
+    },
+    {
+     "id": "bc-metro-vancouver-rlud",
+     "source": "Metro Vancouver Regional Land Use Designation (ArcGIS, parcel-level, grid-thinned)",
+     "endpoint": "https://services6.arcgis.com/56eqCzQ5SZhBaDST/arcgis/rest/services/Regional_Land_Use_Designation__RLUD/FeatureServer/0",
+     "features": 6000,
+     "kept": 900
     }
    ]
   },
@@ -4738,7 +4817,7 @@
   {
    "slug": "unclaimed-fields",
    "file": "data/unclaimed-fields.json",
-   "bytes": 604824,
+   "bytes": 700545,
    "bbox": [
     37.85,
     -119.35,
@@ -4758,11 +4837,12 @@
     "boundary": 347,
     "hydro": 222,
     "hazards": 83,
-    "landuse": 592,
-    "agriculture": 6
+    "landuse": 1144,
+    "agriculture": 53
    },
    "kinds": {
     "agriculture/farmyard": 6,
+    "agriculture/williamson-act": 47,
     "boundary/aboriginal_lands": 1,
     "boundary/administrative:4": 4,
     "boundary/administrative:6": 16,
@@ -4816,6 +4896,7 @@
     "landuse/religious": 2,
     "landuse/residential": 141,
     "landuse/retail": 5,
+    "landuse/zoning": 552,
     "recreation/attraction": 4,
     "recreation/beach": 3,
     "recreation/camp_site": 32,
@@ -4871,6 +4952,20 @@
      "source": "EPA Cleanups in My Community sites (ArcGIS)",
      "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
      "features": 5
+    },
+    {
+     "id": "us-ca-mono-williamson-act",
+     "source": "Mono County Williamson Act Contracts, OpenData Planning (ArcGIS)",
+     "endpoint": "https://gis.mono.ca.gov/webgis/rest/services/OpenData/Planning/MapServer/20",
+     "features": 44,
+     "kept": 44
+    },
+    {
+     "id": "us-ca-mono-zoning-blocks",
+     "source": "Mono County Landuse Designations (LUD) Blocks, OpenData Planning (ArcGIS; Zoning Blocks layer 4 empty in bbox)",
+     "endpoint": "https://gis.mono.ca.gov/webgis/rest/services/OpenData/Planning/MapServer/8",
+     "features": 34,
+     "kept": 34
     }
    ]
   },
@@ -5245,7 +5340,7 @@
   {
    "slug": "white-meridian",
    "file": "data/white-meridian.json",
-   "bytes": 589037,
+   "bytes": 644238,
    "bbox": [
     37.6,
     -118.25,
@@ -5261,7 +5356,7 @@
     "agriculture": 132,
     "boundary": 30,
     "recreation": 30,
-    "landuse": 96,
+    "landuse": 788,
     "civic": 46,
     "historic": 162,
     "hydro": 219,
@@ -5318,6 +5413,7 @@
     "landuse/recreation_ground": 1,
     "landuse/religious": 1,
     "landuse/retail": 22,
+    "landuse/zoning": 692,
     "recreation/attraction": 5,
     "recreation/camp_site": 1,
     "recreation/park": 15,
@@ -5356,13 +5452,20 @@
      "source": "EPA Cleanups in My Community sites (ArcGIS)",
      "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
      "features": 41
+    },
+    {
+     "id": "us-nv-nye-zoning",
+     "source": "Nye County Zoning (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/NyeNVZoning/FeatureServer/0",
+     "features": 3478,
+     "kept": 1200
     }
    ]
   },
   {
    "slug": "white-wells",
    "file": "data/white-wells.json",
-   "bytes": 425561,
+   "bytes": 546251,
    "bbox": [
     36.55,
     -116.95,
@@ -5376,7 +5479,7 @@
    "counts": {
     "transport": 2288,
     "boundary": 16,
-    "landuse": 117,
+    "landuse": 1296,
     "historic": 79,
     "agriculture": 11,
     "civic": 19,
@@ -5427,6 +5530,7 @@
     "landuse/religious": 3,
     "landuse/residential": 54,
     "landuse/retail": 12,
+    "landuse/zoning": 1179,
     "recreation/attraction": 2,
     "recreation/camp_site": 2,
     "recreation/garden": 1,
@@ -5513,6 +5617,13 @@
      "source": "Nevada NDOT Roads layer 2 (ArcGIS)",
      "endpoint": "https://arcgis.water.nv.gov/arcgis/rest/services/BaseLayers/NDOT_Roads/FeatureServer/2",
      "features": 250
+    },
+    {
+     "id": "us-nv-nye-zoning",
+     "source": "Nye County Zoning (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/NyeNVZoning/FeatureServer/0",
+     "features": 1883,
+     "kept": 1200
     }
    ]
   }
