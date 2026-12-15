@@ -155,3 +155,20 @@ index.json (catalogueSurvey) and their geometry is not published.
   because the source is thin, not because extraction skipped them.
 - Contaminated sites: no unrestricted catalogue layer found; OSM
   brownfield is the only proxy.
+
+## Gap-fill published back to the funnel repos
+
+- CONSULTING3 `data/ca/yt/dawson-city/`: GeoYukon flood hazard (sharded),
+  trails, community zoning, fire history, fire ignition — each with its
+  funnel entry (`-index.json`) in the same commit, OGL-Yukon.
+- CONSULTING3 `data/ca/bc/<place>/<type>/`: GeoBC WFS floodplain,
+  protected-area, recreation-site, heritage-area, historic-trail,
+  wildfire-perimeter, and school-district extracts for Trail,
+  100 Mile House, Cache Creek, Squamish, Harrison Hot Springs, Yale,
+  Delta, Port Moody, and Anyox where features exist — each with its
+  funnel entry in the same commit, OGL-BC. BC had no province tree in
+  CONSULTING3 before this.
+- CONSULTINGUSA1 `data/us/<state>/<city>/<theme>/`: OSM transport, civic,
+  recreation, historic, cemetery, hazards, and hydro GeoJSON for Seattle,
+  Tacoma, Salt Lake City, and Juneau — each with its funnel entry in the
+  same commit, ODbL.
