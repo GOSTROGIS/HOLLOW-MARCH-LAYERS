@@ -323,7 +323,9 @@ def catalogue_layers(slug, bbox, proj):
                     services += [(s["name"], s["type"]) for s in sub.get("services", [])]
                 except Exception:
                     continue
+            deadline = time.time() + 240
             for name, typ in services:
+                if time.time() > deadline: break
                 if typ not in ("MapServer","FeatureServer"): continue
                 url = f"{base}/{name}/{typ}"
                 try:
