@@ -264,6 +264,139 @@
    ]
   },
   {
+   "slug": "cinderward",
+   "file": "data/cinderward.json",
+   "bytes": 352021,
+   "bbox": [
+    48.95,
+    -117.9,
+    49.42,
+    -117.45
+   ],
+   "origin": {
+    "lat": 49.1,
+    "lon": -117.7
+   },
+   "counts": {
+    "transport": 1741,
+    "boundary": 125,
+    "recreation": 43,
+    "landuse": 8,
+    "agriculture": 5,
+    "hazards": 47,
+    "historic": 35,
+    "civic": 43,
+    "hydro": 4
+   },
+   "kinds": {
+    "agriculture/farmland": 5,
+    "boundary/administrative:2": 7,
+    "boundary/administrative:4": 7,
+    "boundary/administrative:6": 14,
+    "boundary/administrative:8": 82,
+    "boundary/nature_reserve": 7,
+    "boundary/protected-area": 3,
+    "boundary/protected_area": 3,
+    "boundary/school-district": 2,
+    "civic/clinic": 1,
+    "civic/college": 1,
+    "civic/community_centre": 2,
+    "civic/courthouse": 1,
+    "civic/dentist": 1,
+    "civic/fire_station": 3,
+    "civic/government": 3,
+    "civic/healthcare:alternative": 1,
+    "civic/healthcare:physiotherapist": 1,
+    "civic/library": 3,
+    "civic/pharmacy": 3,
+    "civic/place_of_worship": 10,
+    "civic/post_office": 6,
+    "civic/school": 3,
+    "civic/theatre": 3,
+    "civic/townhall": 1,
+    "hazards/adit": 1,
+    "hazards/floodplain": 3,
+    "hazards/mineshaft": 3,
+    "hazards/quarry": 4,
+    "hazards/wildfire-perimeter": 36,
+    "historic/boundary_stone": 12,
+    "historic/gallery": 1,
+    "historic/historic-trail": 2,
+    "historic/memorial": 8,
+    "historic/monument": 1,
+    "historic/museum": 6,
+    "historic/railway_car": 1,
+    "historic/ruins": 2,
+    "historic/shelter": 2,
+    "hydro/waterfall": 4,
+    "landuse/commercial": 6,
+    "landuse/grass": 2,
+    "recreation/camp_site": 3,
+    "recreation/garden": 1,
+    "recreation/ice_rink": 1,
+    "recreation/park": 2,
+    "recreation/picnic_site": 3,
+    "recreation/pitch": 4,
+    "recreation/playground": 4,
+    "recreation/recreation-site": 8,
+    "recreation/sports_centre": 1,
+    "recreation/viewpoint": 16,
+    "transport/aeroway:helipad": 2,
+    "transport/aeroway:runway": 3,
+    "transport/aeroway:taxiway": 13,
+    "transport/bike:cycleway": 101,
+    "transport/bus_station": 1,
+    "transport/bus_stop": 1,
+    "transport/ferry-route": 1,
+    "transport/pier": 3,
+    "transport/rail:abandoned": 5,
+    "transport/rail:disused": 6,
+    "transport/rail:rail": 179,
+    "transport/station": 1,
+    "transport/trail:path": 451,
+    "transport/trail:steps": 96,
+    "transport/trail:track": 858,
+    "transport/transit:platform": 16,
+    "transport/transit:stop_position": 4
+   },
+   "sources": [
+    {
+     "source": "OpenStreetMap via Overpass",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.CWB_FLOODPLAINS_BC_AREA_SVW",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 3
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_PARK_ECORES_PA_SVW",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 4
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_RECREATION_POLY_SVW",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 26
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HIST_TRAILS_SVW",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 2
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_FIRE_POLYS_SP",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 246
+    },
+    {
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW",
+     "licence": "Open Government Licence - British Columbia",
+     "features": 2
+    }
+   ]
+  },
+  {
    "slug": "howe-sound",
    "file": "data/howe-sound.json",
    "bytes": 479893,
