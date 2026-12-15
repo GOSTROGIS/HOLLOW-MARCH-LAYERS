@@ -1,14 +1,14 @@
 {
  "title": "Hollow March layers \u2014 provenance manifest",
  "shape": "{slug,bbox,origin{lat,lon},counts,lines[{t:theme,k:kind,p:[[x,y]...]}],points[{t,k,p:[x,y]}],sources}; local metres from origin, x east, y north; polygons as simplified closed rings in lines; matches HOLLOW-MARCH-UTILITIES data shape",
- "byteBudgetPerRegion": 600000,
- "method": "OSM Overpass backbone (ODbL) all regions; funnel-catalogue unrestricted layers where they intersect (BC GeoBC WFS OGL-BC, GeoYukon ArcGIS OGL-Yukon, municipal OGL ArcGIS at washhouse-row/rushlight-fen); Douglas-Peucker simplify, tolerance escalates and dense minor kinds drop to meet budget",
- "licenceRule": "distributionRestricted or unclear licence = reference only below, geometry never published",
+ "byteBudgetPerRegion": 900000,
+ "method": "OSM Overpass backbone (ODbL) all regions incl. transit route relations (member ways deduped per mode); funnel-catalogue layers where they intersect, including formerly manifest-reference-only restricted/licence-unclear examples; free federal services for US flood (FEMA NFHL via Esri Living Atlas mirror), wildfire (MTBS) and contaminated sites (EPA Cleanups/Superfund); Douglas-Peucker simplify, tolerance escalates and dense minor kinds thin/drop to meet budget (existing features never dropped by the held-back merge)",
+ "provenance": "Every source is named per region in sources[] (catalogue id where one exists). Licence and distribution-restricted flags are recorded in the funnel catalogue and do not gate publication here. Sources that could not be fetched free, or do not intersect any region, are listed in catalogueSurvey. Parcels/address points are out of scope and were not touched.",
  "regions": [
   {
    "slug": "anchor-field",
    "file": "data/anchor-field.json",
-   "bytes": 497225,
+   "bytes": 651080,
    "bbox": [
     47.2,
     -122.55,
@@ -21,13 +21,13 @@
    },
    "counts": {
     "recreation": 1160,
-    "transport": 3038,
+    "transport": 4398,
     "landuse": 1328,
-    "boundary": 122,
+    "boundary": 334,
     "historic": 76,
     "civic": 686,
     "cemetery": 3,
-    "hazards": 32,
+    "hazards": 340,
     "agriculture": 21,
     "hydro": 1
    },
@@ -40,8 +40,12 @@
     "boundary/aboriginal_lands:4": 2,
     "boundary/administrative:6": 2,
     "boundary/administrative:8": 96,
+    "boundary/cadastre": 185,
+    "boundary/game-unit": 4,
     "boundary/nature_reserve": 14,
     "boundary/protected_area": 2,
+    "boundary/region-catalogue": 2,
+    "boundary/urban-growth": 21,
     "cemetery/cemetery": 3,
     "civic/arts_centre": 3,
     "civic/clinic": 63,
@@ -78,6 +82,8 @@
     "civic/townhall": 5,
     "civic/university": 5,
     "hazards/brownfield": 22,
+    "hazards/contaminated": 60,
+    "hazards/flood": 248,
     "hazards/hazard:dangerous_junction": 7,
     "hazards/quarry": 3,
     "historic/boundary_stone": 1,
@@ -134,6 +140,10 @@
     "transport/trail:path": 395,
     "transport/trail:track": 60,
     "transport/tram_stop": 22,
+    "transport/transit-route:bus": 1295,
+    "transport/transit-route:ferry": 1,
+    "transport/transit-route:train": 47,
+    "transport/transit-route:tram": 17,
     "transport/transit:platform": 1069,
     "transport/transit:station": 37,
     "transport/transit:stop_position": 6
@@ -142,13 +152,55 @@
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 80
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 236
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 69
+    },
+    {
+     "id": "us-wa-watech-urban-growth-areas-2026",
+     "source": "Washington Urban Growth Areas 2026, WaTech (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Washington_State_City_Urban_Growth_Areas/FeatureServer/0",
+     "features": 9
+    },
+    {
+     "id": "us-wa-wdfw-game-management-units",
+     "source": "Washington Game Management Units, WDFW (ArcGIS)",
+     "endpoint": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/HOReferenceService/MapServer/0",
+     "features": 3
+    },
+    {
+     "id": "us-wa-wdfw-regions",
+     "source": "Washington WDFW Regions (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/rcya3vExsaVBGUDp/arcgis/rest/services/WDFW_Regions/FeatureServer/0",
+     "features": 2
+    },
+    {
+     "id": "us-wa-dnr-cadastre-boundaries",
+     "source": "Washington DNR Cadastre Boundaries (ArcGIS)",
+     "endpoint": "https://gis.dnr.wa.gov/site3/rest/services/Public_Boundaries/WADNR_PUBLIC_Cadastre_OpenData/MapServer/1",
+     "features": 200
     }
    ]
   },
   {
    "slug": "blind-serai",
    "file": "data/blind-serai.json",
-   "bytes": 253455,
+   "bytes": 420933,
    "bbox": [
     40.45,
     -119.55,
@@ -160,13 +212,13 @@
     "lon": -119.35
    },
    "counts": {
-    "transport": 958,
-    "hazards": 34,
+    "transport": 1382,
+    "hazards": 141,
     "hydro": 222,
     "boundary": 17,
     "historic": 7,
     "recreation": 135,
-    "landuse": 15,
+    "landuse": 579,
     "civic": 20,
     "agriculture": 4,
     "cemetery": 1
@@ -189,8 +241,10 @@
     "civic/school": 2,
     "civic/theatre": 2,
     "hazards/brownfield": 2,
+    "hazards/contaminated": 1,
     "hazards/mineshaft": 5,
     "hazards/quarry": 27,
+    "hazards/wildfire": 106,
     "historic/city_gate": 1,
     "historic/mine": 4,
     "historic/ruins": 1,
@@ -202,6 +256,7 @@
     "landuse/industrial": 6,
     "landuse/religious": 2,
     "landuse/residential": 2,
+    "landuse/zoning-future": 564,
     "recreation/attraction": 4,
     "recreation/camp_site": 121,
     "recreation/park": 2,
@@ -217,6 +272,7 @@
     "transport/rail:abandoned": 11,
     "transport/rail:disused": 1,
     "transport/rail:rail": 25,
+    "transport/road-catalogue": 424,
     "transport/taxi": 1,
     "transport/trail:path": 15,
     "transport/trail:track": 888
@@ -225,13 +281,73 @@
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 0
+    },
+    {
+     "id": "us-nv-washoe-county-planned-land-use",
+     "source": "Washoe County Planned Land Use (ArcGIS)",
+     "endpoint": "https://wcgisweb.washoecounty.us/arcgis/rest/services/OpenData/OpenData/FeatureServer/22",
+     "features": 515
+    },
+    {
+     "id": "us-mtbs-burned-boundaries",
+     "source": "MTBS historical burned-area boundaries, USFS/USGS (ArcGIS)",
+     "endpoint": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MTBS_01/MapServer/63",
+     "features": 19
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 4
+    },
+    {
+     "id": "us-nv-fire-perimeters",
+     "source": "BLM Nevada Wildland Fire Perimeters (ArcGIS)",
+     "endpoint": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/BLM_NV_Wildland_Fire_Perimeters/FeatureServer/0",
+     "features": 43
+    },
+    {
+     "id": "us-nv-ndot-nevada-routes",
+     "source": "Nevada Routes, NDOT (ArcGIS)",
+     "endpoint": "https://gis.dot.nv.gov/arcgis/rest/services/NevadaRoutes/MapServer/0",
+     "features": 2
+    },
+    {
+     "id": "us-nv-ndot-roads-major",
+     "source": "Nevada NDOT Roads layer 0 (ArcGIS)",
+     "endpoint": "https://arcgis.water.nv.gov/arcgis/rest/services/BaseLayers/NDOT_Roads/FeatureServer/0",
+     "features": 1
+    },
+    {
+     "id": "us-nv-ndot-roads-local",
+     "source": "Nevada NDOT Roads layer 1 (ArcGIS)",
+     "endpoint": "https://arcgis.water.nv.gov/arcgis/rest/services/BaseLayers/NDOT_Roads/FeatureServer/1",
+     "features": 69
+    },
+    {
+     "id": "us-nv-ndot-roads-unimproved",
+     "source": "Nevada NDOT Roads layer 2 (ArcGIS)",
+     "endpoint": "https://arcgis.water.nv.gov/arcgis/rest/services/BaseLayers/NDOT_Roads/FeatureServer/2",
+     "features": 235
+    },
+    {
+     "id": "us-nv-washoe-county-roads",
+     "source": "Washoe County Roads (ArcGIS)",
+     "endpoint": "https://wcgisweb.washoecounty.us/arcgis/rest/services/OpenData/OpenData/FeatureServer/2",
+     "features": 127
     }
    ]
   },
   {
    "slug": "cairnmarket",
    "file": "data/cairnmarket.json",
-   "bytes": 207068,
+   "bytes": 871374,
    "bbox": [
     63.95,
     -139.65,
@@ -243,14 +359,15 @@
     "lon": -139.43
    },
    "counts": {
-    "landuse": 81,
+    "landuse": 138,
     "transport": 257,
     "cemetery": 10,
     "civic": 19,
     "historic": 23,
     "recreation": 32,
-    "hazards": 844,
-    "boundary": 106
+    "hazards": 8269,
+    "boundary": 106,
+    "environment": 2
    },
    "kinds": {
     "boundary/aboriginal_lands": 88,
@@ -269,8 +386,11 @@
     "civic/school": 1,
     "civic/theatre": 1,
     "civic/townhall": 1,
+    "environment/critical-habitat": 2,
+    "hazards/contaminated": 38,
     "hazards/fire-history": 31,
     "hazards/fire-ignition": 139,
+    "hazards/flood": 7387,
     "hazards/flood-hazard": 666,
     "hazards/quarry": 8,
     "historic/archaeological_site": 4,
@@ -280,9 +400,10 @@
     "historic/ruins": 1,
     "landuse/forest": 1,
     "landuse/industrial": 5,
+    "landuse/land-plan": 53,
     "landuse/landfill": 61,
     "landuse/residential": 5,
-    "landuse/zoning": 9,
+    "landuse/zoning": 13,
     "recreation/attraction": 7,
     "recreation/camp_site": 2,
     "recreation/dog_park": 1,
@@ -333,13 +454,127 @@
      "source": "GeoYukon ArcGIS https://mapservices.gov.yk.ca/arcgis/rest/services/GeoYukon/GY_EmergencyManagement/MapServer/8",
      "licence": "Open Government Licence - Yukon",
      "features": 139
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 0
+    },
+    {
+     "id": "yt-geoyukon-landplanning-2",
+     "source": "GeoYukon Land Planning layer 2 (ArcGIS)",
+     "endpoint": "https://mapservices.gov.yk.ca/arcgis/rest/services/GeoYukon/GY_LandPlanning/MapServer/2",
+     "features": 3
+    },
+    {
+     "id": "yt-geoyukon-landplanning-7",
+     "source": "GeoYukon Land Planning layer 7 (ArcGIS)",
+     "endpoint": "https://mapservices.gov.yk.ca/arcgis/rest/services/GeoYukon/GY_LandPlanning/MapServer/7",
+     "features": 4
+    },
+    {
+     "id": "yt-geoyukon-landplanning-8",
+     "source": "GeoYukon Land Planning layer 8 (ArcGIS)",
+     "endpoint": "https://mapservices.gov.yk.ca/arcgis/rest/services/GeoYukon/GY_LandPlanning/MapServer/8",
+     "features": 38
+    },
+    {
+     "id": "yt-dawson-flood-0",
+     "source": "Dawson/Klondike draft flood hazard layer 0 (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/0",
+     "features": 447
+    },
+    {
+     "id": "yt-dawson-flood-1",
+     "source": "Dawson/Klondike draft flood hazard layer 1 (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/1",
+     "features": 382
+    },
+    {
+     "id": "yt-dawson-flood-2",
+     "source": "Dawson/Klondike draft flood hazard layer 2 (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/2",
+     "features": 424
+    },
+    {
+     "id": "yt-dawson-flood-3",
+     "source": "Dawson/Klondike draft flood hazard layer 3 (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/3",
+     "features": 500
+    },
+    {
+     "id": "yt-dawson-flood-4",
+     "source": "Dawson/Klondike draft flood hazard layer 4 (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/4",
+     "features": 498
+    },
+    {
+     "id": "yt-dawson-flood-5",
+     "source": "Dawson/Klondike draft flood hazard layer 5 (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/5",
+     "features": 388
+    },
+    {
+     "id": "yt-dawson-flood-6",
+     "source": "Dawson/Klondike draft flood hazard layer 6 (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/6",
+     "features": 500
+    },
+    {
+     "id": "yt-dawson-flood-7",
+     "source": "Dawson/Klondike draft flood hazard layer 7 (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/7",
+     "features": 463
+    },
+    {
+     "id": "yt-dawson-flood-8",
+     "source": "Dawson/Klondike draft flood hazard layer 8 (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/8",
+     "features": 500
+    },
+    {
+     "id": "yt-dawson-flood-10",
+     "source": "Dawson/Klondike draft flood hazard layer 10 (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/10",
+     "features": 309
+    },
+    {
+     "id": "yt-dawson-flood-11",
+     "source": "Dawson/Klondike draft flood hazard layer 11 (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/11",
+     "features": 361
+    },
+    {
+     "id": "yt-dawson-flood-12",
+     "source": "Dawson/Klondike draft flood hazard layer 12 (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/DawsonKlondikeDataV3_gdb/FeatureServer/12",
+     "features": 457
+    },
+    {
+     "id": "yt-contaminated-sites",
+     "source": "GeoYukon Contaminated Sites (ArcGIS)",
+     "endpoint": "https://mapservices.gov.yk.ca/arcgis/rest/services/GeoYukon/GY_EnvironmentalMonitoring/MapServer/11",
+     "features": 36
+    },
+    {
+     "id": "ca-fcsi-status",
+     "source": "Federal Contaminated Sites Inventory, Canada (TBS zip/XML)",
+     "endpoint": "https://map-carte.tbs-sct.gc.ca/fcsi-rscf/oddo/fcsi-rscf.zip",
+     "features": 3
+    },
+    {
+     "id": "ca-critical-habitat-proposed-live",
+     "source": "Canada Critical Habitat, proposed (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/4",
+     "features": 1
     }
    ]
   },
   {
    "slug": "cinderward",
    "file": "data/cinderward.json",
-   "bytes": 524906,
+   "bytes": 882542,
    "bbox": [
     48.95,
     -117.9,
@@ -351,20 +586,23 @@
     "lon": -117.7
    },
    "counts": {
-    "transport": 1694,
+    "transport": 2274,
     "civic": 110,
     "cemetery": 13,
-    "recreation": 281,
+    "recreation": 662,
     "boundary": 85,
-    "landuse": 294,
-    "hazards": 273,
-    "agriculture": 15,
-    "historic": 50,
+    "landuse": 624,
+    "hazards": 1656,
+    "agriculture": 301,
+    "historic": 111,
+    "environment": 601,
     "hydro": 4
    },
    "kinds": {
+    "agriculture/alr-application": 239,
     "agriculture/farmland": 12,
     "agriculture/farmyard": 3,
+    "agriculture/land-reserve": 47,
     "boundary/administrative:8": 38,
     "boundary/nature_reserve": 12,
     "boundary/political": 22,
@@ -391,13 +629,29 @@
     "civic/school": 18,
     "civic/theatre": 3,
     "civic/townhall": 7,
+    "environment/critical-habitat": 73,
+    "environment/cutblock": 366,
+    "environment/forest-tenure": 10,
+    "environment/ogsr": 135,
+    "environment/pest-infestation": 17,
     "hazards/brownfield": 2,
+    "hazards/burn-severity": 270,
+    "hazards/contaminated": 619,
+    "hazards/fire-centre": 1,
+    "hazards/fire-ignition": 255,
+    "hazards/fire-threat": 100,
+    "hazards/flood": 1,
     "hazards/floodplain": 3,
+    "hazards/fuel-treatment": 43,
+    "hazards/fuel-type": 87,
     "hazards/quarry": 14,
     "hazards/wildfire-perimeter": 254,
+    "hazards/wui-risk": 7,
     "historic/boundary_stone": 12,
     "historic/building": 11,
+    "historic/culture-area": 1,
     "historic/gallery": 1,
+    "historic/historic-environment": 60,
     "historic/historic-trail": 2,
     "historic/memorial": 8,
     "historic/mine_shaft": 1,
@@ -413,6 +667,7 @@
     "landuse/forest": 1,
     "landuse/grass": 43,
     "landuse/industrial": 26,
+    "landuse/land-plan": 330,
     "landuse/landfill": 2,
     "landuse/meadow": 4,
     "landuse/recreation_ground": 7,
@@ -420,6 +675,7 @@
     "landuse/retail": 7,
     "recreation/beach": 5,
     "recreation/camp_site": 7,
+    "recreation/crown-tenure": 328,
     "recreation/dog_park": 2,
     "recreation/garden": 13,
     "recreation/golf_course": 4,
@@ -428,10 +684,12 @@
     "recreation/picnic_site": 5,
     "recreation/pitch": 74,
     "recreation/playground": 33,
+    "recreation/protected-conserved": 29,
     "recreation/recreation-site": 38,
     "recreation/sports_centre": 13,
     "recreation/swimming_pool": 29,
     "recreation/track": 1,
+    "recreation/trail-catalogue": 24,
     "recreation/viewpoint": 16,
     "transport/aeroway:aerodrome": 2,
     "transport/aeroway:apron": 4,
@@ -444,6 +702,7 @@
     "transport/bus_stop": 1,
     "transport/ferry-route": 1,
     "transport/pier": 7,
+    "transport/port-of-entry": 3,
     "transport/rail:abandoned": 6,
     "transport/rail:disused": 5,
     "transport/rail:rail": 176,
@@ -451,6 +710,8 @@
     "transport/trail:path": 455,
     "transport/trail:steps": 96,
     "transport/trail:track": 808,
+    "transport/transit-route:bus": 576,
+    "transport/transit-route:ferry": 1,
     "transport/transit:platform": 8,
     "transport/transit:stop_position": 2
    },
@@ -488,13 +749,223 @@
      "source": "BC GeoBC WFS WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW",
      "licence": "Open Government Licence - British Columbia",
      "features": 2
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 32
+    },
+    {
+     "id": "bc-rmp_landscape_unit_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW/ows",
+     "features": 20
+    },
+    {
+     "id": "bc-rmp_plan_legal_poly_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_PLAN_LEGAL_POLY_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_PLAN_LEGAL_POLY_SVW/ows",
+     "features": 48
+    },
+    {
+     "id": "bc-rmp_plan_non_legal_poly_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_PLAN_NON_LEGAL_POLY_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_PLAN_NON_LEGAL_POLY_SVW/ows",
+     "features": 162
+    },
+    {
+     "id": "bc-rmp_strgc_land_rsrce_plan_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_STRGC_LAND_RSRCE_PLAN_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_STRGC_LAND_RSRCE_PLAN_SVW/ows",
+     "features": 2
+    },
+    {
+     "id": "ca-fcsi-status",
+     "source": "Federal Contaminated Sites Inventory, Canada (TBS zip/XML)",
+     "endpoint": "https://map-carte.tbs-sct.gc.ca/fcsi-rscf/oddo/fcsi-rscf.zip",
+     "features": 25
+    },
+    {
+     "id": "bc-databc-econ-customs-ports-of-entry-sp",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.ECON_CUSTOMS_PORTS_OF_ENTRY_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.ECON_CUSTOMS_PORTS_OF_ENTRY_SP/ows",
+     "features": 4
+    },
+    {
+     "id": "bc-databc-dra-dgtl-road-atlas-mpar-sp",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-crown-tenures-live",
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_CROWN_TENURES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ften-rec-trails-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_REC_TRAILS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_REC_TRAILS_SVW/ows",
+     "features": 12
+    },
+    {
+     "id": "bc-databc-veg-burn-severity-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_BURN_SEVERITY_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_BURN_SEVERITY_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-prot-fuel-treatments-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP/ows",
+     "features": 25
+    },
+    {
+     "id": "bc-databc-drp-mof-fire-centres-sp",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.DRP_MOF_FIRE_CENTRES_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.DRP_MOF_FIRE_CENTRES_SP/ows",
+     "features": 1
+    },
+    {
+     "id": "bc-databc-prot-fuel-type-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-psta-fire-threat-rtg-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-wui-risk-class-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP/ows",
+     "features": 5
+    },
+    {
+     "id": "bc-databc-prot-historical-incidents-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP/ows",
+     "features": 600
+    },
+    {
+     "id": "bc-databc-fpw-flood-protection-wrk-line",
+     "source": "BC GeoBC WFS WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE/ows",
+     "features": 1
+    },
+    {
+     "id": "bc-databc-site-env-rmdtn-sites-svw",
+     "source": "BC GeoBC WFS WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW/ows",
+     "features": 600
+    },
+    {
+     "id": "bc-databc-trim-ebm-buildings",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-oats-alr-applications-svw",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-raad-culture-areas-sp",
+     "source": "BC GeoBC WFS WHSE_ARCHAEOLOGY.RAAD_CULTURE_AREAS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_ARCHAEOLOGY.RAAD_CULTURE_AREAS_SP/ows",
+     "features": 1
+    },
+    {
+     "id": "bc-databc-hist-historic-environmnt-pa-sv",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV/ows",
+     "features": 61
+    },
+    {
+     "id": "bc-databc-bcts-blocks-cprp-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_BLOCKS_CPRP_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_BLOCKS_CPRP_SP/ows",
+     "features": 7
+    },
+    {
+     "id": "bc-databc-bcts-operating-areas-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP/ows",
+     "features": 7
+    },
+    {
+     "id": "bc-databc-fadm-tfl-all-sp",
+     "source": "BC GeoBC WFS WHSE_ADMIN_BOUNDARIES.FADM_TFL_ALL_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_ADMIN_BOUNDARIES.FADM_TFL_ALL_SP/ows",
+     "features": 1
+    },
+    {
+     "id": "bc-databc-fom-cutblock-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FOM_CUTBLOCK_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FOM_CUTBLOCK_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ften-road-section-lines-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-databc-veg-consolidated-cut-blocks-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ogsr-priority-def-area-cur-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-pest-infest-current-poly",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.PEST_INFEST_CURRENT_POLY",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.PEST_INFEST_CURRENT_POLY/ows",
+     "features": 20
+    },
+    {
+     "id": "bc-agricultural-land-reserve-live",
+     "source": "BC Agricultural Land Reserve (ArcGIS)",
+     "endpoint": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgwpub/MapServer/39",
+     "features": 43
+    },
+    {
+     "id": "ca-protected-conserved-areas",
+     "source": "Canadian Protected and Conserved Areas Database (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CPCAD/MapServer/0",
+     "features": 20
+    },
+    {
+     "id": "ca-critical-habitat-final-live",
+     "source": "Canada Critical Habitat, final (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/3",
+     "features": 39
+    },
+    {
+     "id": "ca-critical-habitat-proposed-live",
+     "source": "Canada Critical Habitat, proposed (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/4",
+     "features": 2
     }
    ]
   },
   {
    "slug": "court-common",
    "file": "data/court-common.json",
-   "bytes": 374562,
+   "bytes": 414281,
    "bbox": [
     51.45,
     -121.85,
@@ -506,12 +977,12 @@
     "lon": -121.29
    },
    "counts": {
-    "transport": 551,
+    "transport": 659,
     "landuse": 106,
     "boundary": 58,
     "recreation": 135,
     "civic": 28,
-    "hazards": 364,
+    "hazards": 659,
     "historic": 6,
     "agriculture": 18,
     "cemetery": 1,
@@ -540,6 +1011,8 @@
     "civic/theatre": 1,
     "civic/townhall": 1,
     "hazards/brownfield": 1,
+    "hazards/burn-severity": 217,
+    "hazards/contaminated": 78,
     "hazards/quarry": 4,
     "hazards/wildfire-perimeter": 359,
     "historic/gallery": 1,
@@ -580,6 +1053,8 @@
     "transport/trail:bridleway": 17,
     "transport/trail:path": 199,
     "transport/trail:track": 278,
+    "transport/transit-route:bus": 105,
+    "transport/transit-route:train": 3,
     "transport/transit:platform": 1,
     "transport/transit:stop_position": 12
    },
@@ -607,13 +1082,199 @@
      "source": "BC GeoBC WFS WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW",
      "licence": "Open Government Licence - British Columbia",
      "features": 3
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 5
+    },
+    {
+     "id": "bc-rmp_landscape_unit_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW/ows",
+     "features": 17
+    },
+    {
+     "id": "bc-rmp_plan_legal_poly_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_PLAN_LEGAL_POLY_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_PLAN_LEGAL_POLY_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-rmp_plan_non_legal_poly_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_PLAN_NON_LEGAL_POLY_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_PLAN_NON_LEGAL_POLY_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-rmp_strgc_land_rsrce_plan_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_STRGC_LAND_RSRCE_PLAN_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_STRGC_LAND_RSRCE_PLAN_SVW/ows",
+     "features": 7
+    },
+    {
+     "id": "intl-nasa-firms-viirs-hotspots-live",
+     "source": "NASA FIRMS VIIRS thermal hotspots, last 7 days (Esri Living Atlas)",
+     "endpoint": "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Satellite_VIIRS_Thermal_Hotspots_and_Fire_Activity/FeatureServer/0",
+     "features": 3
+    },
+    {
+     "id": "ca-fcsi-status",
+     "source": "Federal Contaminated Sites Inventory, Canada (TBS zip/XML)",
+     "endpoint": "https://map-carte.tbs-sct.gc.ca/fcsi-rscf/oddo/fcsi-rscf.zip",
+     "features": 7
+    },
+    {
+     "id": "bc-databc-dra-dgtl-road-atlas-mpar-sp",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-crown-tenures-live",
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_CROWN_TENURES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ften-rec-trails-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_REC_TRAILS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_REC_TRAILS_SVW/ows",
+     "features": 12
+    },
+    {
+     "id": "bc-databc-veg-burn-severity-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_BURN_SEVERITY_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_BURN_SEVERITY_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-prot-fuel-treatments-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP/ows",
+     "features": 4
+    },
+    {
+     "id": "bc-databc-prot-fuel-type-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-psta-fire-threat-rtg-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-wui-risk-class-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP/ows",
+     "features": 12
+    },
+    {
+     "id": "bc-databc-prot-historical-incidents-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP/ows",
+     "features": 600
+    },
+    {
+     "id": "bc-databc-site-env-rmdtn-sites-svw",
+     "source": "BC GeoBC WFS WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW/ows",
+     "features": 73
+    },
+    {
+     "id": "bc-databc-trim-ebm-buildings",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-oats-alr-applications-svw",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-hist-historic-environmnt-pa-sv",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV/ows",
+     "features": 5
+    },
+    {
+     "id": "bc-databc-bcts-blocks-cprp-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_BLOCKS_CPRP_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_BLOCKS_CPRP_SP/ows",
+     "features": 78
+    },
+    {
+     "id": "bc-databc-bcts-operating-areas-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP/ows",
+     "features": 5
+    },
+    {
+     "id": "bc-databc-fom-cutblock-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FOM_CUTBLOCK_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FOM_CUTBLOCK_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ften-road-section-lines-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-databc-veg-consolidated-cut-blocks-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ogsr-priority-def-area-cur-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-pest-infest-current-poly",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.PEST_INFEST_CURRENT_POLY",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.PEST_INFEST_CURRENT_POLY/ows",
+     "features": 77
+    },
+    {
+     "id": "bc-agricultural-land-reserve-live",
+     "source": "BC Agricultural Land Reserve (ArcGIS)",
+     "endpoint": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgwpub/MapServer/39",
+     "features": 60
+    },
+    {
+     "id": "ca-protected-conserved-areas",
+     "source": "Canadian Protected and Conserved Areas Database (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CPCAD/MapServer/0",
+     "features": 14
+    },
+    {
+     "id": "ca-critical-habitat-final-live",
+     "source": "Canada Critical Habitat, final (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/3",
+     "features": 36
+    },
+    {
+     "id": "ca-critical-habitat-proposed-live",
+     "source": "Canada Critical Habitat, proposed (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/4",
+     "features": 2
     }
    ]
   },
   {
    "slug": "dunmire-ferry",
    "file": "data/dunmire-ferry.json",
-   "bytes": 242396,
+   "bytes": 313530,
    "bbox": [
     46.55,
     -124.1,
@@ -625,13 +1286,13 @@
     "lon": -123.805
    },
    "counts": {
-    "transport": 1235,
+    "transport": 1358,
     "recreation": 65,
-    "boundary": 43,
+    "boundary": 269,
     "landuse": 86,
     "civic": 50,
     "historic": 13,
-    "hazards": 3,
+    "hazards": 126,
     "cemetery": 5,
     "agriculture": 3
    },
@@ -640,7 +1301,10 @@
     "boundary/aboriginal_lands": 1,
     "boundary/administrative:6": 1,
     "boundary/administrative:8": 7,
+    "boundary/cadastre": 196,
+    "boundary/game-unit": 9,
     "boundary/nature_reserve": 34,
+    "boundary/urban-growth": 21,
     "cemetery/cemetery": 5,
     "civic/clinic": 1,
     "civic/college": 1,
@@ -663,6 +1327,8 @@
     "civic/social_facility": 1,
     "civic/theatre": 1,
     "civic/townhall": 1,
+    "hazards/contaminated": 4,
+    "hazards/flood": 119,
     "hazards/quarry": 3,
     "historic/maritime": 2,
     "historic/memorial": 4,
@@ -705,19 +1371,56 @@
     "transport/trail:path": 31,
     "transport/trail:steps": 1,
     "transport/trail:track": 1083,
+    "transport/transit-route:bus": 123,
     "transport/transit:platform": 5
    },
    "sources": [
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 12
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 50
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 4
+    },
+    {
+     "id": "us-wa-watech-urban-growth-areas-2026",
+     "source": "Washington Urban Growth Areas 2026, WaTech (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Washington_State_City_Urban_Growth_Areas/FeatureServer/0",
+     "features": 4
+    },
+    {
+     "id": "us-wa-wdfw-game-management-units",
+     "source": "Washington Game Management Units, WDFW (ArcGIS)",
+     "endpoint": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/HOReferenceService/MapServer/0",
+     "features": 6
+    },
+    {
+     "id": "us-wa-dnr-cadastre-boundaries",
+     "source": "Washington DNR Cadastre Boundaries (ArcGIS)",
+     "endpoint": "https://gis.dnr.wa.gov/site3/rest/services/Public_Boundaries/WADNR_PUBLIC_Cadastre_OpenData/MapServer/1",
+     "features": 200
     }
    ]
   },
   {
    "slug": "ebb-strand",
    "file": "data/ebb-strand.json",
-   "bytes": 96360,
+   "bytes": 111376,
    "bbox": [
     59.55,
     -152.0,
@@ -735,7 +1438,7 @@
     "civic": 108,
     "landuse": 120,
     "historic": 10,
-    "hazards": 10,
+    "hazards": 70,
     "agriculture": 11,
     "cemetery": 3,
     "hydro": 1
@@ -773,7 +1476,10 @@
     "civic/theatre": 1,
     "civic/townhall": 2,
     "hazards/brownfield": 1,
+    "hazards/contaminated": 1,
+    "hazards/flood": 58,
     "hazards/quarry": 9,
+    "hazards/wildfire": 1,
     "historic/gallery": 2,
     "historic/memorial": 1,
     "historic/monument": 1,
@@ -822,13 +1528,37 @@
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 0
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 56
+    },
+    {
+     "id": "us-mtbs-burned-boundaries",
+     "source": "MTBS historical burned-area boundaries, USFS/USGS (ArcGIS)",
+     "endpoint": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MTBS_01/MapServer/63",
+     "features": 1
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 1
     }
    ]
   },
   {
    "slug": "far-mile",
    "file": "data/far-mile.json",
-   "bytes": 328236,
+   "bytes": 883159,
    "bbox": [
     50.65,
     -121.75,
@@ -841,19 +1571,22 @@
    },
    "counts": {
     "boundary": 109,
-    "transport": 541,
-    "landuse": 88,
-    "recreation": 84,
-    "hazards": 327,
+    "transport": 625,
+    "landuse": 729,
+    "recreation": 888,
+    "hazards": 1585,
     "civic": 33,
     "cemetery": 7,
-    "agriculture": 38,
-    "historic": 4,
+    "agriculture": 353,
+    "historic": 14,
+    "environment": 1298,
     "hydro": 4
    },
    "kinds": {
+    "agriculture/alr-application": 256,
     "agriculture/farmland": 35,
     "agriculture/farmyard": 3,
+    "agriculture/land-reserve": 59,
     "boundary/aboriginal_lands": 27,
     "boundary/administrative:8": 13,
     "boundary/national_park": 2,
@@ -873,11 +1606,26 @@
     "civic/school": 2,
     "civic/theatre": 1,
     "civic/townhall": 3,
+    "environment/critical-habitat": 539,
+    "environment/cutblock": 471,
+    "environment/forest-tenure": 13,
+    "environment/ogsr": 158,
+    "environment/pest-infestation": 117,
     "hazards/brownfield": 2,
+    "hazards/burn-severity": 212,
+    "hazards/contaminated": 76,
+    "hazards/fire-centre": 2,
+    "hazards/fire-ignition": 400,
+    "hazards/fire-threat": 377,
+    "hazards/flood": 1,
     "hazards/floodplain": 1,
+    "hazards/fuel-treatment": 24,
+    "hazards/fuel-type": 155,
     "hazards/quarry": 5,
     "hazards/wildfire-perimeter": 319,
+    "hazards/wui-risk": 11,
     "historic/archaeological_site": 1,
+    "historic/historic-environment": 10,
     "historic/museum": 1,
     "historic/railway_car": 1,
     "historic/train_station": 1,
@@ -885,6 +1633,7 @@
     "landuse/commercial": 1,
     "landuse/forest": 3,
     "landuse/industrial": 12,
+    "landuse/land-plan": 641,
     "landuse/landfill": 3,
     "landuse/meadow": 5,
     "landuse/recreation_ground": 3,
@@ -893,16 +1642,19 @@
     "landuse/retail": 19,
     "recreation/attraction": 7,
     "recreation/camp_site": 10,
+    "recreation/crown-tenure": 454,
     "recreation/golf_course": 1,
     "recreation/ice_rink": 1,
     "recreation/park": 9,
     "recreation/picnic_site": 2,
     "recreation/pitch": 14,
     "recreation/playground": 6,
+    "recreation/protected-conserved": 325,
     "recreation/recreation-site": 20,
     "recreation/sports_centre": 4,
     "recreation/swimming_pool": 5,
     "recreation/track": 1,
+    "recreation/trail-catalogue": 25,
     "recreation/viewpoint": 4,
     "transport/aeroway:aerodrome": 1,
     "transport/aeroway:apron": 3,
@@ -914,6 +1666,8 @@
     "transport/station": 1,
     "transport/trail:path": 158,
     "transport/trail:track": 243,
+    "transport/transit-route:bus": 60,
+    "transport/transit-route:train": 24,
     "transport/transit:platform": 3,
     "transport/transit:stop_position": 1
    },
@@ -946,13 +1700,205 @@
      "source": "BC GeoBC WFS WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW",
      "licence": "Open Government Licence - British Columbia",
      "features": 3
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 7
+    },
+    {
+     "id": "bc-rmp_landscape_unit_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW/ows",
+     "features": 11
+    },
+    {
+     "id": "bc-rmp_plan_legal_poly_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_PLAN_LEGAL_POLY_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_PLAN_LEGAL_POLY_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-rmp_plan_non_legal_poly_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_PLAN_NON_LEGAL_POLY_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_PLAN_NON_LEGAL_POLY_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-rmp_strgc_land_rsrce_plan_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_STRGC_LAND_RSRCE_PLAN_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_STRGC_LAND_RSRCE_PLAN_SVW/ows",
+     "features": 6
+    },
+    {
+     "id": "ca-fcsi-status",
+     "source": "Federal Contaminated Sites Inventory, Canada (TBS zip/XML)",
+     "endpoint": "https://map-carte.tbs-sct.gc.ca/fcsi-rscf/oddo/fcsi-rscf.zip",
+     "features": 21
+    },
+    {
+     "id": "bc-databc-dra-dgtl-road-atlas-mpar-sp",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-crown-tenures-live",
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_CROWN_TENURES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ften-rec-trails-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_REC_TRAILS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_REC_TRAILS_SVW/ows",
+     "features": 2
+    },
+    {
+     "id": "bc-databc-veg-burn-severity-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_BURN_SEVERITY_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_BURN_SEVERITY_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-prot-fuel-treatments-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP/ows",
+     "features": 16
+    },
+    {
+     "id": "bc-databc-drp-mof-fire-centres-sp",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.DRP_MOF_FIRE_CENTRES_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.DRP_MOF_FIRE_CENTRES_SP/ows",
+     "features": 3
+    },
+    {
+     "id": "bc-databc-prot-fuel-type-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-psta-fire-threat-rtg-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-wui-risk-class-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP/ows",
+     "features": 9
+    },
+    {
+     "id": "bc-databc-prot-historical-incidents-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP/ows",
+     "features": 600
+    },
+    {
+     "id": "bc-databc-fpw-flood-protection-wrk-line",
+     "source": "BC GeoBC WFS WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE/ows",
+     "features": 1
+    },
+    {
+     "id": "bc-databc-site-env-rmdtn-sites-svw",
+     "source": "BC GeoBC WFS WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW/ows",
+     "features": 57
+    },
+    {
+     "id": "bc-databc-trim-ebm-buildings",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-oats-alr-applications-svw",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-hist-historic-environmnt-pa-sv",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV/ows",
+     "features": 10
+    },
+    {
+     "id": "bc-databc-bcts-blocks-cprp-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_BLOCKS_CPRP_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_BLOCKS_CPRP_SP/ows",
+     "features": 76
+    },
+    {
+     "id": "bc-databc-bcts-operating-areas-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP/ows",
+     "features": 7
+    },
+    {
+     "id": "bc-databc-fom-cutblock-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FOM_CUTBLOCK_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FOM_CUTBLOCK_SP/ows",
+     "features": 93
+    },
+    {
+     "id": "bc-databc-ften-road-section-lines-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-databc-veg-consolidated-cut-blocks-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ogsr-priority-def-area-cur-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-pest-infest-current-poly",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.PEST_INFEST_CURRENT_POLY",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.PEST_INFEST_CURRENT_POLY/ows",
+     "features": 74
+    },
+    {
+     "id": "bc-agricultural-land-reserve-live",
+     "source": "BC Agricultural Land Reserve (ArcGIS)",
+     "endpoint": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgwpub/MapServer/39",
+     "features": 27
+    },
+    {
+     "id": "ca-protected-conserved-areas",
+     "source": "Canadian Protected and Conserved Areas Database (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CPCAD/MapServer/0",
+     "features": 25
+    },
+    {
+     "id": "ca-critical-habitat-final-live",
+     "source": "Canada Critical Habitat, final (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/3",
+     "features": 121
+    },
+    {
+     "id": "ca-critical-habitat-proposed-live",
+     "source": "Canada Critical Habitat, proposed (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/4",
+     "features": 2
     }
    ]
   },
   {
    "slug": "gloamharbor",
    "file": "data/gloamharbor.json",
-   "bytes": 283202,
+   "bytes": 379303,
    "bbox": [
     46.09,
     -124.06,
@@ -964,12 +1910,12 @@
     "lon": -123.8319802
    },
    "counts": {
-    "transport": 1499,
-    "boundary": 264,
+    "transport": 1936,
+    "boundary": 473,
     "recreation": 210,
     "historic": 102,
     "civic": 115,
-    "hazards": 4,
+    "hazards": 327,
     "landuse": 275,
     "cemetery": 4,
     "agriculture": 5
@@ -978,8 +1924,12 @@
     "agriculture/plant_nursery": 5,
     "boundary/administrative:6": 6,
     "boundary/administrative:8": 28,
+    "boundary/cadastre": 194,
+    "boundary/game-unit": 8,
     "boundary/nature_reserve": 229,
     "boundary/protected_area": 1,
+    "boundary/region-catalogue": 2,
+    "boundary/urban-growth": 5,
     "cemetery/cemetery": 4,
     "civic/arts_centre": 1,
     "civic/clinic": 7,
@@ -1005,6 +1955,8 @@
     "civic/theatre": 6,
     "civic/townhall": 2,
     "hazards/brownfield": 3,
+    "hazards/contaminated": 9,
+    "hazards/flood": 314,
     "hazards/quarry": 1,
     "historic/aircraft": 1,
     "historic/building": 9,
@@ -1064,6 +2016,8 @@
     "transport/trail:steps": 37,
     "transport/trail:track": 725,
     "transport/tram_stop": 13,
+    "transport/transit-route:bus": 425,
+    "transport/transit-route:tram": 12,
     "transport/transit:platform": 52,
     "transport/transit:station": 2,
     "transport/transit:stop_position": 5
@@ -1072,13 +2026,55 @@
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 14
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 9
+    },
+    {
+     "id": "us-wa-watech-urban-growth-areas-2026",
+     "source": "Washington Urban Growth Areas 2026, WaTech (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Washington_State_City_Urban_Growth_Areas/FeatureServer/0",
+     "features": 2
+    },
+    {
+     "id": "us-wa-wdfw-game-management-units",
+     "source": "Washington Game Management Units, WDFW (ArcGIS)",
+     "endpoint": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/HOReferenceService/MapServer/0",
+     "features": 4
+    },
+    {
+     "id": "us-wa-wdfw-regions",
+     "source": "Washington WDFW Regions (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/rcya3vExsaVBGUDp/arcgis/rest/services/WDFW_Regions/FeatureServer/0",
+     "features": 2
+    },
+    {
+     "id": "us-wa-dnr-cadastre-boundaries",
+     "source": "Washington DNR Cadastre Boundaries (ArcGIS)",
+     "endpoint": "https://gis.dnr.wa.gov/site3/rest/services/Public_Boundaries/WADNR_PUBLIC_Cadastre_OpenData/MapServer/1",
+     "features": 200
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 237
     }
    ]
   },
   {
    "slug": "hollow-abbey",
    "file": "data/hollow-abbey.json",
-   "bytes": 152493,
+   "bytes": 200410,
    "bbox": [
     44.98,
     -122.9,
@@ -1090,15 +2086,15 @@
     "lon": -122.79
    },
    "counts": {
-    "transport": 217,
+    "transport": 437,
     "recreation": 207,
     "boundary": 12,
     "cemetery": 16,
     "historic": 5,
     "civic": 70,
     "agriculture": 333,
-    "landuse": 257,
-    "hazards": 4,
+    "landuse": 267,
+    "hazards": 97,
     "hydro": 1
    },
    "kinds": {
@@ -1127,6 +2123,8 @@
     "civic/townhall": 1,
     "civic/university": 1,
     "hazards/brownfield": 2,
+    "hazards/contaminated": 2,
+    "hazards/flood": 91,
     "hazards/quarry": 2,
     "historic/district": 1,
     "historic/heritage": 1,
@@ -1144,6 +2142,7 @@
     "landuse/religious": 10,
     "landuse/residential": 60,
     "landuse/retail": 10,
+    "landuse/zoning": 10,
     "recreation/attraction": 2,
     "recreation/dog_park": 1,
     "recreation/garden": 69,
@@ -1159,22 +2158,61 @@
     "transport/aeroway:runway": 1,
     "transport/rail:disused": 3,
     "transport/rail:rail": 24,
+    "transport/road-catalogue": 104,
     "transport/trail:path": 98,
     "transport/trail:steps": 14,
     "transport/trail:track": 74,
+    "transport/transit-route:bus": 113,
+    "transport/transit-route:train": 3,
     "transport/transit:platform": 2
    },
    "sources": [
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 9
+    },
+    {
+     "id": "us-or-metro-rlis-zoning",
+     "source": "Oregon Metro RLIS Zoning (ArcGIS)",
+     "endpoint": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Zoning/FeatureServer/1",
+     "features": 6
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 35
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 2
+    },
+    {
+     "id": "us-or-metro-fema-flood-plains",
+     "source": "Oregon Metro FEMA Flood Plains (ArcGIS)",
+     "endpoint": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Flood_Plains_FEMA/FeatureServer/0",
+     "features": 39
+    },
+    {
+     "id": "us-or-metro-streets",
+     "source": "Oregon Metro RLIS Streets (ArcGIS)",
+     "endpoint": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Streets/FeatureServer/0",
+     "features": 107
     }
    ]
   },
   {
    "slug": "howe-sound",
    "file": "data/howe-sound.json",
-   "bytes": 548455,
+   "bytes": 847206,
    "bbox": [
     49.615,
     -123.32,
@@ -1186,17 +2224,21 @@
     "lon": -123.155861
    },
    "counts": {
-    "transport": 3921,
+    "transport": 4128,
     "hydro": 43,
-    "recreation": 310,
-    "landuse": 262,
+    "recreation": 1344,
+    "landuse": 427,
     "civic": 47,
-    "historic": 41,
-    "hazards": 80,
+    "historic": 55,
+    "hazards": 977,
     "cemetery": 2,
-    "boundary": 103
+    "boundary": 103,
+    "agriculture": 53,
+    "environment": 859
    },
    "kinds": {
+    "agriculture/alr-application": 42,
+    "agriculture/land-reserve": 11,
     "boundary/aboriginal_lands": 21,
     "boundary/administrative:8": 6,
     "boundary/nature_reserve": 50,
@@ -1220,16 +2262,29 @@
     "civic/social_facility": 2,
     "civic/theatre": 1,
     "civic/townhall": 2,
+    "environment/critical-habitat": 370,
+    "environment/cutblock": 323,
+    "environment/forest-tenure": 10,
+    "environment/ogsr": 155,
+    "environment/pest-infestation": 1,
     "hazards/adit": 11,
     "hazards/brownfield": 9,
+    "hazards/contaminated": 131,
+    "hazards/fire-ignition": 380,
+    "hazards/fire-threat": 165,
+    "hazards/flood": 32,
     "hazards/floodplain": 8,
+    "hazards/fuel-treatment": 26,
+    "hazards/fuel-type": 157,
     "hazards/hazard:yes": 1,
     "hazards/quarry": 6,
     "hazards/volcano": 1,
     "hazards/wildfire-perimeter": 44,
+    "hazards/wui-risk": 6,
     "historic/archaeological_site": 2,
     "historic/building": 17,
     "historic/gallery": 1,
+    "historic/historic-environment": 14,
     "historic/locomotive": 1,
     "historic/memorial": 10,
     "historic/monument": 1,
@@ -1244,6 +2299,7 @@
     "landuse/forest": 12,
     "landuse/grass": 81,
     "landuse/industrial": 32,
+    "landuse/land-plan": 165,
     "landuse/landfill": 3,
     "landuse/meadow": 2,
     "landuse/recreation_ground": 5,
@@ -1252,6 +2308,7 @@
     "recreation/attraction": 9,
     "recreation/beach": 18,
     "recreation/camp_site": 18,
+    "recreation/crown-tenure": 616,
     "recreation/garden": 12,
     "recreation/golf_course": 1,
     "recreation/ice_rink": 1,
@@ -1260,9 +2317,11 @@
     "recreation/picnic_site": 10,
     "recreation/pitch": 62,
     "recreation/playground": 34,
+    "recreation/protected-conserved": 307,
     "recreation/recreation-site": 19,
     "recreation/sports_centre": 11,
     "recreation/track": 2,
+    "recreation/trail-catalogue": 111,
     "recreation/viewpoint": 86,
     "transport/aeroway:aerodrome": 1,
     "transport/aeroway:helipad": 56,
@@ -1279,6 +2338,8 @@
     "transport/trail:path": 2696,
     "transport/trail:steps": 67,
     "transport/trail:track": 644,
+    "transport/transit-route:bus": 186,
+    "transport/transit-route:train": 21,
     "transport/transit:platform": 122,
     "transport/transit:station": 4,
     "transport/transit:stop_position": 1
@@ -1312,13 +2373,187 @@
      "source": "BC GeoBC WFS WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW",
      "licence": "Open Government Licence - British Columbia",
      "features": 2
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 9
+    },
+    {
+     "id": "bc-rmp_landscape_unit_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW/ows",
+     "features": 6
+    },
+    {
+     "id": "bc-rmp_plan_legal_poly_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_PLAN_LEGAL_POLY_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_PLAN_LEGAL_POLY_SVW/ows",
+     "features": 9
+    },
+    {
+     "id": "bc-rmp_plan_non_legal_poly_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_PLAN_NON_LEGAL_POLY_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_PLAN_NON_LEGAL_POLY_SVW/ows",
+     "features": 51
+    },
+    {
+     "id": "bc-rmp_strgc_land_rsrce_plan_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_STRGC_LAND_RSRCE_PLAN_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_STRGC_LAND_RSRCE_PLAN_SVW/ows",
+     "features": 4
+    },
+    {
+     "id": "ca-fcsi-status",
+     "source": "Federal Contaminated Sites Inventory, Canada (TBS zip/XML)",
+     "endpoint": "https://map-carte.tbs-sct.gc.ca/fcsi-rscf/oddo/fcsi-rscf.zip",
+     "features": 25
+    },
+    {
+     "id": "bc-databc-dra-dgtl-road-atlas-mpar-sp",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-crown-tenures-live",
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_CROWN_TENURES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ften-rec-trails-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_REC_TRAILS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_REC_TRAILS_SVW/ows",
+     "features": 25
+    },
+    {
+     "id": "bc-databc-prot-fuel-treatments-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP/ows",
+     "features": 11
+    },
+    {
+     "id": "bc-databc-prot-fuel-type-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-psta-fire-threat-rtg-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-wui-risk-class-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP/ows",
+     "features": 4
+    },
+    {
+     "id": "bc-databc-prot-historical-incidents-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP/ows",
+     "features": 501
+    },
+    {
+     "id": "bc-databc-fpw-flood-protection-wrk-line",
+     "source": "BC GeoBC WFS WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE/ows",
+     "features": 32
+    },
+    {
+     "id": "bc-databc-site-env-rmdtn-sites-svw",
+     "source": "BC GeoBC WFS WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW/ows",
+     "features": 108
+    },
+    {
+     "id": "bc-databc-trim-ebm-buildings",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-oats-alr-applications-svw",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW/ows",
+     "features": 34
+    },
+    {
+     "id": "bc-databc-hist-historic-environmnt-pa-sv",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV/ows",
+     "features": 12
+    },
+    {
+     "id": "bc-databc-bcts-blocks-cprp-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_BLOCKS_CPRP_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_BLOCKS_CPRP_SP/ows",
+     "features": 12
+    },
+    {
+     "id": "bc-databc-bcts-operating-areas-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP/ows",
+     "features": 6
+    },
+    {
+     "id": "bc-databc-fom-cutblock-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FOM_CUTBLOCK_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FOM_CUTBLOCK_SP/ows",
+     "features": 126
+    },
+    {
+     "id": "bc-databc-ften-road-section-lines-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-databc-veg-consolidated-cut-blocks-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ogsr-priority-def-area-cur-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-pest-infest-current-poly",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.PEST_INFEST_CURRENT_POLY",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.PEST_INFEST_CURRENT_POLY/ows",
+     "features": 1
+    },
+    {
+     "id": "bc-agricultural-land-reserve-live",
+     "source": "BC Agricultural Land Reserve (ArcGIS)",
+     "endpoint": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgwpub/MapServer/39",
+     "features": 11
+    },
+    {
+     "id": "ca-protected-conserved-areas",
+     "source": "Canadian Protected and Conserved Areas Database (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CPCAD/MapServer/0",
+     "features": 52
+    },
+    {
+     "id": "ca-critical-habitat-final-live",
+     "source": "Canada Critical Habitat, final (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/3",
+     "features": 22
     }
    ]
   },
   {
    "slug": "innermost-village",
    "file": "data/innermost-village.json",
-   "bytes": 174702,
+   "bytes": 320772,
    "bbox": [
     47.85,
     -124.7,
@@ -1330,15 +2565,15 @@
     "lon": -124.385
    },
    "counts": {
-    "boundary": 111,
-    "transport": 804,
+    "boundary": 332,
+    "transport": 878,
     "recreation": 80,
     "civic": 50,
     "historic": 15,
     "cemetery": 4,
     "landuse": 68,
     "agriculture": 4,
-    "hazards": 5,
+    "hazards": 1006,
     "hydro": 1
    },
    "kinds": {
@@ -1347,8 +2582,12 @@
     "boundary/aboriginal_lands": 12,
     "boundary/administrative:6": 5,
     "boundary/administrative:8": 1,
+    "boundary/cadastre": 198,
+    "boundary/game-unit": 10,
     "boundary/nature_reserve": 80,
     "boundary/protected_area": 13,
+    "boundary/region-catalogue": 1,
+    "boundary/urban-growth": 12,
     "cemetery/cemetery": 4,
     "civic/arts_centre": 1,
     "civic/clinic": 2,
@@ -1366,6 +2605,8 @@
     "civic/post_office": 3,
     "civic/school": 9,
     "civic/townhall": 1,
+    "hazards/contaminated": 1,
+    "hazards/flood": 1000,
     "hazards/hazard:hiking": 2,
     "hazards/mineshaft": 1,
     "hazards/quarry": 2,
@@ -1409,6 +2650,7 @@
     "transport/trail:path": 115,
     "transport/trail:steps": 1,
     "transport/trail:track": 625,
+    "transport/transit-route:bus": 74,
     "transport/transit:platform": 6,
     "transport/transit:station": 1
    },
@@ -1416,13 +2658,55 @@
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 8
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 677
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 1
+    },
+    {
+     "id": "us-wa-watech-urban-growth-areas-2026",
+     "source": "Washington Urban Growth Areas 2026, WaTech (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Washington_State_City_Urban_Growth_Areas/FeatureServer/0",
+     "features": 2
+    },
+    {
+     "id": "us-wa-wdfw-game-management-units",
+     "source": "Washington Game Management Units, WDFW (ArcGIS)",
+     "endpoint": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/HOReferenceService/MapServer/0",
+     "features": 7
+    },
+    {
+     "id": "us-wa-wdfw-regions",
+     "source": "Washington WDFW Regions (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/rcya3vExsaVBGUDp/arcgis/rest/services/WDFW_Regions/FeatureServer/0",
+     "features": 1
+    },
+    {
+     "id": "us-wa-dnr-cadastre-boundaries",
+     "source": "Washington DNR Cadastre Boundaries (ArcGIS)",
+     "endpoint": "https://gis.dnr.wa.gov/site3/rest/services/Public_Boundaries/WADNR_PUBLIC_Cadastre_OpenData/MapServer/1",
+     "features": 200
     }
    ]
   },
   {
    "slug": "last-bed",
    "file": "data/last-bed.json",
-   "bytes": 495124,
+   "bytes": 547241,
    "bbox": [
     49.2,
     -121.95,
@@ -1434,11 +2718,11 @@
     "lon": -121.79
    },
    "counts": {
-    "transport": 2640,
+    "transport": 2846,
     "recreation": 411,
     "landuse": 455,
     "civic": 70,
-    "hazards": 153,
+    "hazards": 572,
     "cemetery": 12,
     "boundary": 156,
     "historic": 23,
@@ -1480,6 +2764,9 @@
     "civic/townhall": 4,
     "hazards/adit": 5,
     "hazards/brownfield": 1,
+    "hazards/burn-severity": 218,
+    "hazards/contaminated": 171,
+    "hazards/flood": 30,
     "hazards/floodplain": 2,
     "hazards/hazard:contamination": 2,
     "hazards/hazard:landslide": 1,
@@ -1542,6 +2829,8 @@
     "transport/trail:path": 549,
     "transport/trail:steps": 40,
     "transport/trail:track": 1566,
+    "transport/transit-route:bus": 160,
+    "transport/transit-route:train": 46,
     "transport/transit:platform": 44,
     "transport/transit:station": 2,
     "transport/transit:stop_position": 3
@@ -1580,13 +2869,199 @@
      "source": "BC GeoBC WFS WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW",
      "licence": "Open Government Licence - British Columbia",
      "features": 4
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 6
+    },
+    {
+     "id": "bc-rmp_landscape_unit_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW/ows",
+     "features": 9
+    },
+    {
+     "id": "intl-nasa-firms-viirs-hotspots-live",
+     "source": "NASA FIRMS VIIRS thermal hotspots, last 7 days (Esri Living Atlas)",
+     "endpoint": "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Satellite_VIIRS_Thermal_Hotspots_and_Fire_Activity/FeatureServer/0",
+     "features": 1
+    },
+    {
+     "id": "ca-fcsi-status",
+     "source": "Federal Contaminated Sites Inventory, Canada (TBS zip/XML)",
+     "endpoint": "https://map-carte.tbs-sct.gc.ca/fcsi-rscf/oddo/fcsi-rscf.zip",
+     "features": 111
+    },
+    {
+     "id": "bc-databc-adm-container-trucking-zns-sp",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.ADM_CONTAINER_TRUCKING_ZNS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.ADM_CONTAINER_TRUCKING_ZNS_SP/ows",
+     "features": 1
+    },
+    {
+     "id": "bc-databc-dra-dgtl-road-atlas-mpar-sp",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-crown-tenures-live",
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_CROWN_TENURES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ften-rec-trails-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_REC_TRAILS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_REC_TRAILS_SVW/ows",
+     "features": 9
+    },
+    {
+     "id": "bc-databc-veg-burn-severity-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_BURN_SEVERITY_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_BURN_SEVERITY_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-prot-fuel-treatments-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP/ows",
+     "features": 3
+    },
+    {
+     "id": "bc-databc-prot-fuel-type-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-psta-fire-threat-rtg-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-wui-risk-class-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP/ows",
+     "features": 6
+    },
+    {
+     "id": "bc-databc-prot-historical-incidents-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP/ows",
+     "features": 600
+    },
+    {
+     "id": "bc-databc-fpw-flood-protection-wrk-line",
+     "source": "BC GeoBC WFS WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE/ows",
+     "features": 29
+    },
+    {
+     "id": "bc-databc-site-env-rmdtn-sites-svw",
+     "source": "BC GeoBC WFS WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW/ows",
+     "features": 91
+    },
+    {
+     "id": "bc-databc-trim-ebm-buildings",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-oats-alr-applications-svw",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-raad-culture-areas-sp",
+     "source": "BC GeoBC WFS WHSE_ARCHAEOLOGY.RAAD_CULTURE_AREAS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_ARCHAEOLOGY.RAAD_CULTURE_AREAS_SP/ows",
+     "features": 2
+    },
+    {
+     "id": "bc-databc-hist-historic-environmnt-pa-sv",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV/ows",
+     "features": 6
+    },
+    {
+     "id": "bc-databc-bcts-blocks-cprp-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_BLOCKS_CPRP_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_BLOCKS_CPRP_SP/ows",
+     "features": 140
+    },
+    {
+     "id": "bc-databc-bcts-operating-areas-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP/ows",
+     "features": 7
+    },
+    {
+     "id": "bc-databc-fom-cutblock-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FOM_CUTBLOCK_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FOM_CUTBLOCK_SP/ows",
+     "features": 138
+    },
+    {
+     "id": "bc-databc-ften-road-section-lines-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-databc-veg-consolidated-cut-blocks-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ogsr-priority-def-area-cur-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-pest-infest-current-poly",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.PEST_INFEST_CURRENT_POLY",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.PEST_INFEST_CURRENT_POLY/ows",
+     "features": 123
+    },
+    {
+     "id": "bc-agricultural-land-reserve-live",
+     "source": "BC Agricultural Land Reserve (ArcGIS)",
+     "endpoint": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgwpub/MapServer/39",
+     "features": 29
+    },
+    {
+     "id": "ca-protected-conserved-areas",
+     "source": "Canadian Protected and Conserved Areas Database (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CPCAD/MapServer/0",
+     "features": 44
+    },
+    {
+     "id": "ca-critical-habitat-final-live",
+     "source": "Canada Critical Habitat, final (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/3",
+     "features": 200
+    },
+    {
+     "id": "ca-critical-habitat-proposed-live",
+     "source": "Canada Critical Habitat, proposed (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/4",
+     "features": 193
     }
    ]
   },
   {
    "slug": "mirror-salt",
    "file": "data/mirror-salt.json",
-   "bytes": 116162,
+   "bytes": 167086,
    "bbox": [
     40.6,
     -114.2,
@@ -1598,12 +3073,12 @@
     "lon": -114.04
    },
    "counts": {
-    "transport": 460,
+    "transport": 717,
     "boundary": 11,
-    "recreation": 36,
+    "recreation": 38,
     "civic": 20,
     "landuse": 76,
-    "hazards": 3,
+    "hazards": 197,
     "cemetery": 1,
     "historic": 10,
     "hydro": 21
@@ -1622,6 +3097,8 @@
     "civic/school": 5,
     "civic/theatre": 1,
     "civic/townhall": 2,
+    "hazards/contaminated": 4,
+    "hazards/flood": 190,
     "hazards/quarry": 3,
     "historic/monument": 4,
     "historic/museum": 1,
@@ -1639,6 +3116,7 @@
     "recreation/attraction": 2,
     "recreation/dog_park": 1,
     "recreation/park": 3,
+    "recreation/park-catalogue": 2,
     "recreation/pitch": 17,
     "recreation/playground": 4,
     "recreation/sports_centre": 1,
@@ -1652,21 +3130,59 @@
     "transport/bike:cycleway": 5,
     "transport/rail:abandoned": 5,
     "transport/rail:rail": 31,
+    "transport/road-catalogue": 249,
     "transport/trail:path": 22,
     "transport/trail:steps": 5,
-    "transport/trail:track": 358
+    "transport/trail:track": 358,
+    "transport/transit-route:train": 8
    },
    "sources": [
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 2
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 81
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 4
+    },
+    {
+     "id": "us-ut-ugrc-floodplains-2017",
+     "source": "Utah Floodplains 2017, UGRC (ArcGIS)",
+     "endpoint": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/Utah_Floodplains_2017/FeatureServer/0",
+     "features": 50
+    },
+    {
+     "id": "us-ut-ugrc-roads",
+     "source": "Utah Roads, UGRC SGID (ArcGIS)",
+     "endpoint": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahRoads/FeatureServer/0",
+     "features": 250
+    },
+    {
+     "id": "us-ut-ugrc-state-parks",
+     "source": "Utah State Parks, UGRC (ArcGIS)",
+     "endpoint": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/state_park_boundaries_dissolved/FeatureServer/0",
+     "features": 2
     }
    ]
   },
   {
    "slug": "ninth-mile",
    "file": "data/ninth-mile.json",
-   "bytes": 296899,
+   "bytes": 841514,
    "bbox": [
     49.45,
     -121.65,
@@ -1678,23 +3194,27 @@
     "lon": -121.43
    },
    "counts": {
-    "recreation": 60,
-    "transport": 1030,
-    "historic": 72,
+    "recreation": 1227,
+    "transport": 1377,
+    "historic": 84,
     "civic": 24,
-    "hazards": 133,
-    "boundary": 110,
+    "hazards": 1147,
+    "boundary": 310,
     "cemetery": 7,
-    "agriculture": 4,
-    "landuse": 55,
+    "agriculture": 40,
+    "landuse": 79,
+    "environment": 2077,
     "hydro": 26
    },
    "kinds": {
+    "agriculture/alr-application": 28,
     "agriculture/farmland": 2,
     "agriculture/greenhouse_horticulture": 1,
+    "agriculture/land-reserve": 8,
     "agriculture/orchard": 1,
     "boundary/aboriginal_lands": 71,
     "boundary/administrative:8": 1,
+    "boundary/building-catalogue": 200,
     "boundary/nature_reserve": 20,
     "boundary/political": 3,
     "boundary/protected-area": 13,
@@ -1710,12 +3230,28 @@
     "civic/post_office": 2,
     "civic/school": 3,
     "civic/townhall": 1,
+    "environment/critical-habitat": 1146,
+    "environment/cutblock": 346,
+    "environment/forest-tenure": 13,
+    "environment/ogsr": 159,
+    "environment/pest-infestation": 184,
+    "environment/road-section": 229,
     "hazards/adit": 4,
+    "hazards/burn-severity": 182,
+    "hazards/contaminated": 44,
+    "hazards/fire-centre": 2,
+    "hazards/fire-ignition": 407,
+    "hazards/fire-threat": 209,
+    "hazards/fuel-treatment": 11,
+    "hazards/fuel-type": 153,
     "hazards/quarry": 6,
     "hazards/wildfire-perimeter": 123,
+    "hazards/wui-risk": 6,
     "historic/archaeological_site": 10,
     "historic/building": 5,
+    "historic/culture-area": 2,
     "historic/heritage-area": 2,
+    "historic/historic-environment": 10,
     "historic/memorial": 2,
     "historic/mine": 1,
     "historic/monument": 4,
@@ -1730,6 +3266,7 @@
     "landuse/commercial": 2,
     "landuse/grass": 3,
     "landuse/industrial": 6,
+    "landuse/land-plan": 24,
     "landuse/meadow": 1,
     "landuse/religious": 2,
     "landuse/residential": 35,
@@ -1737,21 +3274,26 @@
     "recreation/attraction": 5,
     "recreation/beach": 6,
     "recreation/camp_site": 8,
+    "recreation/crown-tenure": 335,
     "recreation/garden": 1,
     "recreation/park": 5,
     "recreation/picnic_site": 1,
     "recreation/pitch": 3,
+    "recreation/protected-conserved": 831,
     "recreation/recreation-site": 14,
     "recreation/swimming_pool": 3,
+    "recreation/trail-catalogue": 1,
     "recreation/viewpoint": 14,
     "transport/halt": 1,
     "transport/pier": 5,
     "transport/rail:abandoned": 5,
     "transport/rail:rail": 169,
+    "transport/road-catalogue": 234,
     "transport/station": 1,
     "transport/trail:path": 184,
     "transport/trail:steps": 3,
     "transport/trail:track": 655,
+    "transport/transit-route:train": 113,
     "transport/transit:platform": 3,
     "transport/transit:station": 2,
     "transport/transit:stop_position": 2
@@ -1785,13 +3327,187 @@
      "source": "BC GeoBC WFS WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW",
      "licence": "Open Government Licence - British Columbia",
      "features": 2
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 2
+    },
+    {
+     "id": "bc-rmp_landscape_unit_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW/ows",
+     "features": 23
+    },
+    {
+     "id": "ca-fcsi-status",
+     "source": "Federal Contaminated Sites Inventory, Canada (TBS zip/XML)",
+     "endpoint": "https://map-carte.tbs-sct.gc.ca/fcsi-rscf/oddo/fcsi-rscf.zip",
+     "features": 24
+    },
+    {
+     "id": "bc-databc-dra-dgtl-road-atlas-mpar-sp",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-crown-tenures-live",
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_CROWN_TENURES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows",
+     "features": 129
+    },
+    {
+     "id": "bc-databc-ften-rec-trails-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_REC_TRAILS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_REC_TRAILS_SVW/ows",
+     "features": 2
+    },
+    {
+     "id": "bc-databc-veg-burn-severity-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_BURN_SEVERITY_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_BURN_SEVERITY_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-prot-fuel-treatments-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP/ows",
+     "features": 7
+    },
+    {
+     "id": "bc-databc-drp-mof-fire-centres-sp",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.DRP_MOF_FIRE_CENTRES_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.DRP_MOF_FIRE_CENTRES_SP/ows",
+     "features": 2
+    },
+    {
+     "id": "bc-databc-prot-fuel-type-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-psta-fire-threat-rtg-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-wui-risk-class-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP/ows",
+     "features": 5
+    },
+    {
+     "id": "bc-databc-prot-historical-incidents-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP/ows",
+     "features": 600
+    },
+    {
+     "id": "bc-databc-site-env-rmdtn-sites-svw",
+     "source": "BC GeoBC WFS WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW/ows",
+     "features": 24
+    },
+    {
+     "id": "bc-databc-trim-ebm-buildings",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-oats-alr-applications-svw",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW/ows",
+     "features": 38
+    },
+    {
+     "id": "bc-databc-raad-culture-areas-sp",
+     "source": "BC GeoBC WFS WHSE_ARCHAEOLOGY.RAAD_CULTURE_AREAS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_ARCHAEOLOGY.RAAD_CULTURE_AREAS_SP/ows",
+     "features": 2
+    },
+    {
+     "id": "bc-databc-hist-historic-environmnt-pa-sv",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV/ows",
+     "features": 8
+    },
+    {
+     "id": "bc-databc-bcts-blocks-cprp-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_BLOCKS_CPRP_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_BLOCKS_CPRP_SP/ows",
+     "features": 48
+    },
+    {
+     "id": "bc-databc-bcts-operating-areas-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP/ows",
+     "features": 8
+    },
+    {
+     "id": "bc-databc-fom-cutblock-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FOM_CUTBLOCK_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FOM_CUTBLOCK_SP/ows",
+     "features": 107
+    },
+    {
+     "id": "bc-databc-ften-road-section-lines-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-databc-veg-consolidated-cut-blocks-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-ogsr-priority-def-area-cur-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-pest-infest-current-poly",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.PEST_INFEST_CURRENT_POLY",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.PEST_INFEST_CURRENT_POLY/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-agricultural-land-reserve-live",
+     "source": "BC Agricultural Land Reserve (ArcGIS)",
+     "endpoint": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgwpub/MapServer/39",
+     "features": 8
+    },
+    {
+     "id": "ca-protected-conserved-areas",
+     "source": "Canadian Protected and Conserved Areas Database (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CPCAD/MapServer/0",
+     "features": 8
+    },
+    {
+     "id": "ca-critical-habitat-final-live",
+     "source": "Canada Critical Habitat, final (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/3",
+     "features": 115
+    },
+    {
+     "id": "ca-critical-habitat-proposed-live",
+     "source": "Canada Critical Habitat, proposed (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/4",
+     "features": 14
     }
    ]
   },
   {
    "slug": "pale-measure",
    "file": "data/pale-measure.json",
-   "bytes": 563762,
+   "bytes": 881939,
    "bbox": [
     40.68,
     -112.0,
@@ -1803,13 +3519,13 @@
     "lon": -111.89
    },
    "counts": {
-    "transport": 4592,
+    "transport": 6438,
     "recreation": 883,
     "cemetery": 14,
-    "landuse": 748,
+    "landuse": 2649,
     "civic": 869,
     "historic": 187,
-    "hazards": 67,
+    "hazards": 646,
     "agriculture": 19,
     "boundary": 136,
     "hydro": 12
@@ -1862,6 +3578,8 @@
     "civic/townhall": 5,
     "civic/university": 5,
     "hazards/brownfield": 46,
+    "hazards/contaminated": 182,
+    "hazards/flood": 397,
     "hazards/hazard:rattlesnakes": 2,
     "hazards/hazard:road_narrows": 3,
     "hazards/quarry": 16,
@@ -1893,6 +3611,8 @@
     "landuse/recreation_ground": 48,
     "landuse/religious": 67,
     "landuse/retail": 197,
+    "landuse/zoning": 1501,
+    "landuse/zoning-future": 400,
     "recreation/attraction": 38,
     "recreation/camp_site": 1,
     "recreation/golf_course": 8,
@@ -1923,19 +3643,95 @@
     "transport/trail:path": 1049,
     "transport/trail:track": 97,
     "transport/tram_stop": 13,
+    "transport/transit-route:bus": 1735,
+    "transport/transit-route:light_rail": 66,
+    "transport/transit-route:train": 37,
+    "transport/transit-route:tram": 8,
     "transport/transit:station": 8
    },
    "sources": [
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 88
+    },
+    {
+     "id": "us-ut-slc-zoning",
+     "source": "Salt Lake City Zoning (ArcGIS)",
+     "endpoint": "https://maps.slc.gov/server/rest/services/Viewers/Zoning/MapServer/0",
+     "features": 3000
+    },
+    {
+     "id": "us-ut-slco-zoning",
+     "source": "Salt Lake County Zoning (ArcGIS)",
+     "endpoint": "https://gis.slco.org/arcgis/rest/services/Land/MapServer/7",
+     "features": 1000
+    },
+    {
+     "id": "us-ut-slc-future-land-use",
+     "source": "Salt Lake City Future Land Use (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/mMBpeYj0vPFotzbe/arcgis/rest/services/Future_Land_Use/FeatureServer/0",
+     "features": 800
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 750
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 203
+    },
+    {
+     "id": "us-ut-ugrc-floodplains-2017",
+     "source": "Utah Floodplains 2017, UGRC (ArcGIS)",
+     "endpoint": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/Utah_Floodplains_2017/FeatureServer/0",
+     "features": 335
+    },
+    {
+     "id": "us-ut-ugrc-roads",
+     "source": "Utah Roads, UGRC SGID (ArcGIS)",
+     "endpoint": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahRoads/FeatureServer/0",
+     "features": 250
+    },
+    {
+     "id": "us-ut-ugrc-trails-pathways",
+     "source": "Utah Trails and Pathways, UGRC (ArcGIS)",
+     "endpoint": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/TrailsAndPathways/FeatureServer/0",
+     "features": 400
+    },
+    {
+     "id": "us-ut-ugrc-golf-courses",
+     "source": "Utah Golf Courses, UGRC (ArcGIS)",
+     "endpoint": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/GolfCourses/FeatureServer/0",
+     "features": 10
+    },
+    {
+     "id": "us-ut-ugrc-local-parks",
+     "source": "Utah Local Parks, UGRC (ArcGIS)",
+     "endpoint": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahParksLocal/FeatureServer/0",
+     "features": 190
+    },
+    {
+     "id": "us-ut-ugrc-state-parks",
+     "source": "Utah State Parks, UGRC (ArcGIS)",
+     "endpoint": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/state_park_boundaries_dissolved/FeatureServer/0",
+     "features": 3
     }
    ]
   },
   {
    "slug": "rime-lantern",
    "file": "data/rime-lantern.json",
-   "bytes": 140118,
+   "bytes": 243437,
    "bbox": [
     58.2,
     -134.85,
@@ -1947,7 +3743,7 @@
     "lon": -134.42
    },
    "counts": {
-    "transport": 649,
+    "transport": 911,
     "landuse": 127,
     "civic": 113,
     "historic": 14,
@@ -1955,7 +3751,7 @@
     "recreation": 133,
     "boundary": 74,
     "cemetery": 2,
-    "hazards": 5,
+    "hazards": 839,
     "agriculture": 1
    },
    "kinds": {
@@ -1980,6 +3776,8 @@
     "civic/theatre": 1,
     "civic/townhall": 1,
     "civic/university": 1,
+    "hazards/contaminated": 4,
+    "hazards/flood": 830,
     "hazards/mineshaft": 1,
     "hazards/quarry": 4,
     "historic/gallery": 1,
@@ -2028,6 +3826,8 @@
     "transport/trail:path": 136,
     "transport/trail:steps": 41,
     "transport/trail:track": 50,
+    "transport/transit-route:bus": 257,
+    "transport/transit-route:ferry": 5,
     "transport/transit:platform": 59,
     "transport/transit:station": 7,
     "transport/transit:stop_position": 1
@@ -2036,13 +3836,31 @@
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 11
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 750
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 4
     }
    ]
   },
   {
    "slug": "rushlight-fen",
    "file": "data/rushlight-fen.json",
-   "bytes": 564579,
+   "bytes": 804915,
    "bbox": [
     48.99,
     -123.24,
@@ -2054,25 +3872,29 @@
     "lon": -123.07851
    },
    "counts": {
-    "transport": 2992,
-    "boundary": 178,
-    "recreation": 1653,
-    "landuse": 1205,
+    "transport": 4016,
+    "boundary": 378,
+    "recreation": 1921,
+    "landuse": 1206,
     "civic": 394,
     "cemetery": 2,
-    "agriculture": 577,
-    "historic": 91,
-    "hazards": 23
+    "agriculture": 800,
+    "historic": 203,
+    "hazards": 874,
+    "environment": 30
    },
    "kinds": {
+    "agriculture/alr-application": 206,
     "agriculture/farmland": 519,
     "agriculture/farmyard": 31,
     "agriculture/greenhouse_horticulture": 21,
+    "agriculture/land-reserve": 17,
     "agriculture/orchard": 2,
     "agriculture/plant_nursery": 3,
     "agriculture/vineyard": 1,
     "boundary/aboriginal_lands": 27,
     "boundary/administrative:9": 82,
+    "boundary/building-catalogue": 200,
     "boundary/nature_reserve": 25,
     "boundary/political": 15,
     "boundary/protected_area": 26,
@@ -2110,14 +3932,27 @@
     "civic/social_facility": 22,
     "civic/theatre": 5,
     "civic/townhall": 4,
+    "environment/critical-habitat": 30,
     "hazards/brownfield": 18,
+    "hazards/burn-severity": 10,
+    "hazards/contaminated": 356,
+    "hazards/fire-centre": 1,
+    "hazards/fire-hotspot": 4,
+    "hazards/fire-ignition": 15,
+    "hazards/fire-threat": 210,
+    "hazards/flood": 42,
+    "hazards/fuel-treatment": 2,
+    "hazards/fuel-type": 208,
     "hazards/wildfire-perimeter": 5,
+    "hazards/wui-risk": 3,
     "historic/boundary_stone": 7,
     "historic/boundary_stone;yes": 1,
     "historic/building": 31,
     "historic/civic": 1,
+    "historic/culture-area": 1,
     "historic/gallery": 7,
     "historic/heritage-area": 2,
+    "historic/historic-environment": 111,
     "historic/house": 2,
     "historic/memorial": 11,
     "historic/monument": 7,
@@ -2134,6 +3969,7 @@
     "landuse/forest": 59,
     "landuse/harbour": 1,
     "landuse/industrial": 87,
+    "landuse/land-plan": 1,
     "landuse/landfill": 2,
     "landuse/military": 1,
     "landuse/railway": 1,
@@ -2144,6 +3980,7 @@
     "recreation/attraction": 6,
     "recreation/beach": 13,
     "recreation/camp_site": 2,
+    "recreation/crown-tenure": 213,
     "recreation/golf_course": 9,
     "recreation/ice_rink": 4,
     "recreation/marina": 4,
@@ -2151,6 +3988,7 @@
     "recreation/picnic_site": 16,
     "recreation/pitch": 606,
     "recreation/playground": 232,
+    "recreation/protected-conserved": 55,
     "recreation/sports_centre": 39,
     "recreation/stadium": 1,
     "recreation/swimming_pool": 528,
@@ -2165,19 +4003,24 @@
     "transport/bike:cycleway": 608,
     "transport/ferry-route": 15,
     "transport/pier": 314,
+    "transport/port-of-entry": 2,
     "transport/rail:abandoned": 29,
     "transport/rail:disused": 17,
     "transport/rail:preserved": 1,
     "transport/rail:rail": 172,
     "transport/rail:subway": 1,
+    "transport/road-catalogue": 249,
     "transport/station": 1,
     "transport/subway_entrance": 1,
     "transport/taxi": 1,
     "transport/trail:path": 763,
     "transport/trail:track": 221,
+    "transport/transit-route:bus": 737,
+    "transport/transit-route:ferry": 9,
     "transport/transit:platform": 799,
     "transport/transit:station": 4,
-    "transport/transit:stop_position": 8
+    "transport/transit:stop_position": 8,
+    "transport/trucking-zone": 27
    },
    "sources": [
     {
@@ -2198,13 +4041,163 @@
      "source": "BC GeoBC WFS WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW",
      "licence": "Open Government Licence - British Columbia",
      "features": 3
+    },
+    {
+     "id": "bc-rmp_landscape_unit_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW/ows",
+     "features": 2
+    },
+    {
+     "id": "intl-nasa-firms-viirs-hotspots-live",
+     "source": "NASA FIRMS VIIRS thermal hotspots, last 7 days (Esri Living Atlas)",
+     "endpoint": "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Satellite_VIIRS_Thermal_Hotspots_and_Fire_Activity/FeatureServer/0",
+     "features": 4
+    },
+    {
+     "id": "ca-fcsi-status",
+     "source": "Federal Contaminated Sites Inventory, Canada (TBS zip/XML)",
+     "endpoint": "https://map-carte.tbs-sct.gc.ca/fcsi-rscf/oddo/fcsi-rscf.zip",
+     "features": 56
+    },
+    {
+     "id": "bc-databc-adm-container-trucking-zns-sp",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.ADM_CONTAINER_TRUCKING_ZNS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.ADM_CONTAINER_TRUCKING_ZNS_SP/ows",
+     "features": 4
+    },
+    {
+     "id": "bc-databc-econ-customs-ports-of-entry-sp",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.ECON_CUSTOMS_PORTS_OF_ENTRY_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.ECON_CUSTOMS_PORTS_OF_ENTRY_SP/ows",
+     "features": 2
+    },
+    {
+     "id": "bc-databc-dra-dgtl-road-atlas-mpar-sp",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-crown-tenures-live",
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_CROWN_TENURES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-veg-burn-severity-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_BURN_SEVERITY_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_BURN_SEVERITY_SP/ows",
+     "features": 4
+    },
+    {
+     "id": "bc-databc-prot-fuel-treatments-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP/ows",
+     "features": 2
+    },
+    {
+     "id": "bc-databc-drp-mof-fire-centres-sp",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.DRP_MOF_FIRE_CENTRES_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.DRP_MOF_FIRE_CENTRES_SP/ows",
+     "features": 2
+    },
+    {
+     "id": "bc-databc-prot-fuel-type-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-psta-fire-threat-rtg-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-wui-risk-class-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP/ows",
+     "features": 2
+    },
+    {
+     "id": "bc-databc-prot-historical-incidents-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP/ows",
+     "features": 18
+    },
+    {
+     "id": "bc-databc-fpw-flood-protection-wrk-line",
+     "source": "BC GeoBC WFS WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE/ows",
+     "features": 41
+    },
+    {
+     "id": "bc-databc-site-env-rmdtn-sites-svw",
+     "source": "BC GeoBC WFS WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW/ows",
+     "features": 356
+    },
+    {
+     "id": "bc-databc-trim-ebm-buildings",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-oats-alr-applications-svw",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-raad-culture-areas-sp",
+     "source": "BC GeoBC WFS WHSE_ARCHAEOLOGY.RAAD_CULTURE_AREAS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_ARCHAEOLOGY.RAAD_CULTURE_AREAS_SP/ows",
+     "features": 2
+    },
+    {
+     "id": "bc-databc-hist-historic-environmnt-pa-sv",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV/ows",
+     "features": 103
+    },
+    {
+     "id": "bc-agricultural-land-reserve-live",
+     "source": "BC Agricultural Land Reserve (ArcGIS)",
+     "endpoint": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgwpub/MapServer/39",
+     "features": 11
+    },
+    {
+     "id": "ca-protected-conserved-areas",
+     "source": "Canadian Protected and Conserved Areas Database (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CPCAD/MapServer/0",
+     "features": 48
+    },
+    {
+     "id": "ca-critical-habitat-final-live",
+     "source": "Canada Critical Habitat, final (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/3",
+     "features": 21
+    },
+    {
+     "id": "ca-critical-habitat-proposed-live",
+     "source": "Canada Critical Habitat, proposed (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/4",
+     "features": 3
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 58
     }
    ]
   },
   {
    "slug": "salt-watch",
    "file": "data/salt-watch.json",
-   "bytes": 254507,
+   "bytes": 329339,
    "bbox": [
     41.65,
     -114.9,
@@ -2218,11 +4211,11 @@
    "counts": {
     "transport": 837,
     "boundary": 6,
-    "recreation": 17,
+    "recreation": 410,
     "civic": 8,
     "landuse": 68,
     "agriculture": 19,
-    "hazards": 29,
+    "hazards": 80,
     "cemetery": 1,
     "historic": 90,
     "hydro": 69
@@ -2243,7 +4236,9 @@
     "civic/post_office": 1,
     "civic/school": 1,
     "hazards/brownfield": 2,
+    "hazards/flood": 9,
     "hazards/quarry": 27,
+    "hazards/wildfire": 42,
     "historic/milestone": 1,
     "historic/mine": 60,
     "historic/mine_shaft": 29,
@@ -2262,6 +4257,7 @@
     "recreation/playground": 4,
     "recreation/swimming_pool": 3,
     "recreation/track": 1,
+    "recreation/trail-catalogue": 393,
     "transport/aeroway:aerodrome": 1,
     "transport/aeroway:runway": 1,
     "transport/aeroway:taxiway": 8,
@@ -2273,13 +4269,37 @@
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 0
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 4
+    },
+    {
+     "id": "us-mtbs-burned-boundaries",
+     "source": "MTBS historical burned-area boundaries, USFS/USGS (ArcGIS)",
+     "endpoint": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MTBS_01/MapServer/63",
+     "features": 31
+    },
+    {
+     "id": "us-id-idpr-recreation-routes",
+     "source": "Idaho Recreation Trails, IDPR (ArcGIS)",
+     "endpoint": "https://services1.arcgis.com/CNPdEkvnGl65jCX8/ArcGIS/rest/services/Idaho_Recreation_Trails/FeatureServer/128",
+     "features": 393
     }
    ]
   },
   {
    "slug": "sluice-chapel",
    "file": "data/sluice-chapel.json",
-   "bytes": 590404,
+   "bytes": 844661,
    "bbox": [
     47.625,
     -122.455,
@@ -2291,13 +4311,13 @@
     "lon": -122.397
    },
    "counts": {
-    "transport": 4372,
+    "transport": 5711,
     "recreation": 1106,
     "civic": 861,
     "cemetery": 7,
-    "landuse": 1702,
+    "landuse": 3411,
     "historic": 201,
-    "hazards": 73,
+    "hazards": 346,
     "boundary": 23,
     "agriculture": 8,
     "hydro": 5
@@ -2353,6 +4373,8 @@
     "civic/university": 3,
     "hazards/adit": 1,
     "hazards/brownfield": 58,
+    "hazards/contaminated": 25,
+    "hazards/flood": 248,
     "hazards/hazard:flooding": 2,
     "hazards/hazard:illegal_crossing": 1,
     "hazards/hazard:school_zone": 11,
@@ -2388,6 +4410,7 @@
     "landuse/religious": 38,
     "landuse/residential": 1004,
     "landuse/retail": 259,
+    "landuse/zoning": 1709,
     "recreation/attraction": 18,
     "recreation/beach": 37,
     "recreation/golf_course": 4,
@@ -2419,6 +4442,12 @@
     "transport/trail:path": 185,
     "transport/trail:track": 4,
     "transport/tram_stop": 4,
+    "transport/transit-route:bus": 1066,
+    "transport/transit-route:ferry": 1,
+    "transport/transit-route:light_rail": 10,
+    "transport/transit-route:train": 30,
+    "transport/transit-route:tram": 2,
+    "transport/transit-route:trolleybus": 230,
     "transport/transit:platform": 1032,
     "transport/transit:station": 2,
     "transport/transit:stop_position": 1067
@@ -2427,13 +4456,61 @@
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 142
+    },
+    {
+     "id": "us-wa-seattle-zoning-detail",
+     "source": "City of Seattle Current Land Use Zoning Detail (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Current_Land_Use_Zoning_Detail_2/FeatureServer/0",
+     "features": 1659
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 235
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 26
+    },
+    {
+     "id": "us-wa-watech-urban-growth-areas-2026",
+     "source": "Washington Urban Growth Areas 2026, WaTech (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Washington_State_City_Urban_Growth_Areas/FeatureServer/0",
+     "features": 1
+    },
+    {
+     "id": "us-wa-wdfw-game-management-units",
+     "source": "Washington Game Management Units, WDFW (ArcGIS)",
+     "endpoint": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/HOReferenceService/MapServer/0",
+     "features": 2
+    },
+    {
+     "id": "us-wa-wdfw-regions",
+     "source": "Washington WDFW Regions (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/rcya3vExsaVBGUDp/arcgis/rest/services/WDFW_Regions/FeatureServer/0",
+     "features": 2
+    },
+    {
+     "id": "us-wa-dnr-cadastre-boundaries",
+     "source": "Washington DNR Cadastre Boundaries (ArcGIS)",
+     "endpoint": "https://gis.dnr.wa.gov/site3/rest/services/Public_Boundaries/WADNR_PUBLIC_Cadastre_OpenData/MapServer/1",
+     "features": 200
     }
    ]
   },
   {
    "slug": "smothered-kiln",
    "file": "data/smothered-kiln.json",
-   "bytes": 112033,
+   "bytes": 429018,
    "bbox": [
     55.25,
     -130.05,
@@ -2445,11 +4522,14 @@
     "lon": -129.8
    },
    "counts": {
-    "boundary": 42,
-    "transport": 8,
-    "hazards": 33,
+    "boundary": 242,
+    "transport": 164,
+    "hazards": 603,
     "hydro": 86,
-    "recreation": 47
+    "recreation": 95,
+    "landuse": 420,
+    "historic": 2,
+    "environment": 530
    },
    "kinds": {
     "boundary/aboriginal_lands": 5,
@@ -2457,17 +4537,36 @@
     "boundary/administrative:4": 1,
     "boundary/administrative:6": 2,
     "boundary/administrative:8": 7,
+    "boundary/building-catalogue": 200,
     "boundary/nature_reserve": 20,
     "boundary/school-district": 6,
+    "environment/critical-habitat": 347,
+    "environment/cutblock": 24,
+    "environment/forest-tenure": 3,
+    "environment/ogsr": 154,
+    "environment/road-section": 2,
     "hazards/adit": 1,
+    "hazards/contaminated": 14,
+    "hazards/fire-centre": 1,
+    "hazards/fire-ignition": 27,
+    "hazards/fire-threat": 321,
+    "hazards/flood": 1,
+    "hazards/fuel-type": 205,
     "hazards/quarry": 12,
     "hazards/wildfire-perimeter": 20,
+    "hazards/wui-risk": 1,
+    "historic/culture-area": 1,
+    "historic/historic-environment": 1,
     "hydro/glacier": 86,
+    "landuse/land-plan": 420,
     "recreation/beach": 44,
+    "recreation/crown-tenure": 36,
+    "recreation/protected-conserved": 12,
     "recreation/recreation-site": 2,
     "recreation/viewpoint": 1,
     "transport/aeroway:aerodrome": 1,
     "transport/pier": 4,
+    "transport/road-catalogue": 156,
     "transport/trail:track": 3
    },
    "sources": [
@@ -2489,13 +4588,157 @@
      "source": "BC GeoBC WFS WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW",
      "licence": "Open Government Licence - British Columbia",
      "features": 2
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 0
+    },
+    {
+     "id": "bc-rmp_landscape_unit_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW/ows",
+     "features": 15
+    },
+    {
+     "id": "bc-rmp_plan_legal_poly_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_PLAN_LEGAL_POLY_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_PLAN_LEGAL_POLY_SVW/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-rmp_plan_non_legal_poly_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_PLAN_NON_LEGAL_POLY_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_PLAN_NON_LEGAL_POLY_SVW/ows",
+     "features": 56
+    },
+    {
+     "id": "bc-rmp_strgc_land_rsrce_plan_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_STRGC_LAND_RSRCE_PLAN_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_STRGC_LAND_RSRCE_PLAN_SVW/ows",
+     "features": 7
+    },
+    {
+     "id": "ca-fcsi-status",
+     "source": "Federal Contaminated Sites Inventory, Canada (TBS zip/XML)",
+     "endpoint": "https://map-carte.tbs-sct.gc.ca/fcsi-rscf/oddo/fcsi-rscf.zip",
+     "features": 10
+    },
+    {
+     "id": "bc-databc-dra-dgtl-road-atlas-mpar-sp",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP/ows",
+     "features": 159
+    },
+    {
+     "id": "bc-crown-tenures-live",
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_CROWN_TENURES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows",
+     "features": 31
+    },
+    {
+     "id": "bc-databc-drp-mof-fire-centres-sp",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.DRP_MOF_FIRE_CENTRES_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.DRP_MOF_FIRE_CENTRES_SP/ows",
+     "features": 1
+    },
+    {
+     "id": "bc-databc-prot-fuel-type-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-psta-fire-threat-rtg-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-wui-risk-class-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP/ows",
+     "features": 1
+    },
+    {
+     "id": "bc-databc-prot-historical-incidents-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP/ows",
+     "features": 36
+    },
+    {
+     "id": "bc-databc-fpw-flood-protection-wrk-line",
+     "source": "BC GeoBC WFS WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE/ows",
+     "features": 1
+    },
+    {
+     "id": "bc-databc-site-env-rmdtn-sites-svw",
+     "source": "BC GeoBC WFS WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW/ows",
+     "features": 4
+    },
+    {
+     "id": "bc-databc-trim-ebm-buildings",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-raad-culture-areas-sp",
+     "source": "BC GeoBC WFS WHSE_ARCHAEOLOGY.RAAD_CULTURE_AREAS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_ARCHAEOLOGY.RAAD_CULTURE_AREAS_SP/ows",
+     "features": 3
+    },
+    {
+     "id": "bc-databc-hist-historic-environmnt-pa-sv",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV/ows",
+     "features": 1
+    },
+    {
+     "id": "bc-databc-bcts-operating-areas-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.BCTS_OPERATING_AREAS_SP/ows",
+     "features": 2
+    },
+    {
+     "id": "bc-databc-ften-road-section-lines-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW/ows",
+     "features": 3
+    },
+    {
+     "id": "bc-databc-veg-consolidated-cut-blocks-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP/ows",
+     "features": 19
+    },
+    {
+     "id": "bc-databc-ogsr-priority-def-area-cur-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "ca-protected-conserved-areas",
+     "source": "Canadian Protected and Conserved Areas Database (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CPCAD/MapServer/0",
+     "features": 10
+    },
+    {
+     "id": "ca-critical-habitat-final-live",
+     "source": "Canada Critical Habitat, final (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/3",
+     "features": 1
     }
    ]
   },
   {
    "slug": "unclaimed-fields",
    "file": "data/unclaimed-fields.json",
-   "bytes": 570791,
+   "bytes": 604824,
    "bbox": [
     37.85,
     -119.35,
@@ -2507,14 +4750,14 @@
     "lon": -119.01
    },
    "counts": {
-    "transport": 2232,
+    "transport": 2371,
     "civic": 25,
     "cemetery": 10,
     "historic": 105,
     "recreation": 109,
     "boundary": 347,
     "hydro": 222,
-    "hazards": 39,
+    "hazards": 83,
     "landuse": 592,
     "agriculture": 6
    },
@@ -2537,10 +4780,13 @@
     "civic/school": 4,
     "hazards/adit": 5,
     "hazards/brownfield": 2,
+    "hazards/contaminated": 3,
+    "hazards/flood": 29,
     "hazards/hazard:contamination": 1,
     "hazards/mineshaft": 1,
     "hazards/quarry": 15,
     "hazards/volcano": 15,
+    "hazards/wildfire": 12,
     "historic/Ranch": 1,
     "historic/aqueduct": 1,
     "historic/building": 8,
@@ -2593,6 +4839,7 @@
     "transport/rail:abandoned": 13,
     "transport/trail:path": 506,
     "transport/trail:track": 1671,
+    "transport/transit-route:bus": 139,
     "transport/transit:platform": 18,
     "transport/transit:station": 2
    },
@@ -2600,13 +4847,37 @@
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 5
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 22
+    },
+    {
+     "id": "us-mtbs-burned-boundaries",
+     "source": "MTBS historical burned-area boundaries, USFS/USGS (ArcGIS)",
+     "endpoint": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MTBS_01/MapServer/63",
+     "features": 8
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 5
     }
    ]
   },
   {
    "slug": "washhouse-row",
    "file": "data/washhouse-row.json",
-   "bytes": 512910,
+   "bytes": 803386,
    "bbox": [
     49.255,
     -122.96,
@@ -2618,21 +4889,26 @@
     "lon": -122.873425
    },
    "counts": {
-    "hazards": 74,
-    "recreation": 1459,
+    "hazards": 931,
+    "recreation": 1653,
     "civic": 297,
-    "landuse": 1291,
-    "transport": 3521,
-    "historic": 70,
-    "boundary": 147,
+    "landuse": 1299,
+    "transport": 5442,
+    "historic": 151,
+    "boundary": 347,
     "cemetery": 2,
+    "agriculture": 26,
+    "environment": 166,
     "hydro": 3
    },
    "kinds": {
+    "agriculture/alr-application": 23,
+    "agriculture/land-reserve": 3,
     "boundary/administrative": 7,
     "boundary/administrative:10": 16,
     "boundary/administrative:8": 11,
     "boundary/administrative:9": 3,
+    "boundary/building-catalogue": 200,
     "boundary/nature_reserve": 84,
     "boundary/political": 7,
     "boundary/protected-area": 13,
@@ -2668,15 +4944,27 @@
     "civic/theatre": 6,
     "civic/townhall": 5,
     "civic/university": 9,
+    "environment/critical-habitat": 130,
+    "environment/cutblock": 12,
+    "environment/ogsr": 18,
+    "environment/road-section": 6,
     "hazards/brownfield": 41,
+    "hazards/contaminated": 351,
+    "hazards/fire-ignition": 86,
+    "hazards/fire-threat": 195,
+    "hazards/flood": 8,
     "hazards/flood-catalogue": 4,
     "hazards/floodplain": 2,
+    "hazards/fuel-treatment": 41,
+    "hazards/fuel-type": 175,
     "hazards/hazard:children": 2,
     "hazards/quarry": 3,
     "hazards/wildfire-perimeter": 22,
+    "hazards/wui-risk": 1,
     "historic/building": 16,
     "historic/gallery": 2,
     "historic/heritage-area": 2,
+    "historic/historic-environment": 81,
     "historic/house": 2,
     "historic/memorial": 19,
     "historic/minecart": 1,
@@ -2690,19 +4978,22 @@
     "landuse/construction": 75,
     "landuse/education": 1,
     "landuse/industrial": 69,
+    "landuse/land-plan": 8,
     "landuse/recreation_ground": 13,
     "landuse/religious": 10,
     "landuse/retail": 73,
     "landuse/zoning": 1019,
     "recreation/attraction": 1,
     "recreation/beach": 82,
+    "recreation/crown-tenure": 115,
     "recreation/golf_course": 4,
     "recreation/ice_rink": 3,
     "recreation/marina": 2,
     "recreation/park": 180,
-    "recreation/park-catalogue": 350,
+    "recreation/park-catalogue": 403,
     "recreation/picnic_site": 7,
     "recreation/playground-catalogue": 33,
+    "recreation/protected-conserved": 26,
     "recreation/recreation-site": 3,
     "recreation/sports_centre": 53,
     "recreation/stadium": 1,
@@ -2717,10 +5008,15 @@
     "transport/rail:preserved": 2,
     "transport/rail:rail": 229,
     "transport/rail:subway": 84,
+    "transport/road-catalogue": 249,
     "transport/station": 9,
     "transport/subway_entrance": 9,
     "transport/trail-catalogue": 2286,
-    "transport/transit:station": 6
+    "transport/transit-route:bus": 1582,
+    "transport/transit-route:subway": 59,
+    "transport/transit-route:train": 22,
+    "transport/transit:station": 6,
+    "transport/trucking-zone": 9
    },
    "sources": [
     {
@@ -2787,13 +5083,169 @@
       "Trails/Trails (122)",
       "Zoning/Zoning (412)"
      ]
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 95
+    },
+    {
+     "id": "bc-rmp_landscape_unit_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_LANDSCAPE_UNIT_SVW/ows",
+     "features": 4
+    },
+    {
+     "id": "bc-rmp_plan_non_legal_poly_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_PLAN_NON_LEGAL_POLY_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_PLAN_NON_LEGAL_POLY_SVW/ows",
+     "features": 2
+    },
+    {
+     "id": "bc-rmp_strgc_land_rsrce_plan_svw",
+     "source": "BC GeoBC WFS WHSE_LAND_USE_PLANNING.RMP_STRGC_LAND_RSRCE_PLAN_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_USE_PLANNING.RMP_STRGC_LAND_RSRCE_PLAN_SVW/ows",
+     "features": 1
+    },
+    {
+     "id": "ca-fcsi-status",
+     "source": "Federal Contaminated Sites Inventory, Canada (TBS zip/XML)",
+     "endpoint": "https://map-carte.tbs-sct.gc.ca/fcsi-rscf/oddo/fcsi-rscf.zip",
+     "features": 19
+    },
+    {
+     "id": "bc-databc-adm-container-trucking-zns-sp",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.ADM_CONTAINER_TRUCKING_ZNS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.ADM_CONTAINER_TRUCKING_ZNS_SP/ows",
+     "features": 5
+    },
+    {
+     "id": "bc-databc-dra-dgtl-road-atlas-mpar-sp",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.DRA_DGTL_ROAD_ATLAS_MPAR_SP/ows",
+     "features": 250
+    },
+    {
+     "id": "bc-crown-tenures-live",
+     "source": "BC GeoBC WFS WHSE_TANTALIS.TA_CROWN_TENURES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows",
+     "features": 72
+    },
+    {
+     "id": "bc-databc-prot-fuel-treatments-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TREATMENTS_SP/ows",
+     "features": 20
+    },
+    {
+     "id": "bc-databc-prot-fuel-type-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_FUEL_TYPE_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-psta-fire-threat-rtg-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_PSTA_FIRE_THREAT_RTG_SP/ows",
+     "features": 150
+    },
+    {
+     "id": "bc-databc-prot-wui-risk-class-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_WUI_RISK_CLASS_SP/ows",
+     "features": 1
+    },
+    {
+     "id": "bc-databc-prot-historical-incidents-sp",
+     "source": "BC GeoBC WFS WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_INCIDENTS_SP/ows",
+     "features": 185
+    },
+    {
+     "id": "bc-databc-fpw-flood-protection-wrk-line",
+     "source": "BC GeoBC WFS WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WATER_MANAGEMENT.FPW_FLOOD_PROTECTION_WRK_LINE/ows",
+     "features": 7
+    },
+    {
+     "id": "bc-databc-site-env-rmdtn-sites-svw",
+     "source": "BC GeoBC WFS WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_WASTE.SITE_ENV_RMDTN_SITES_SVW/ows",
+     "features": 370
+    },
+    {
+     "id": "bc-databc-trim-ebm-buildings",
+     "source": "BC GeoBC WFS WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_BASEMAPPING.TRIM_EBM_BUILDINGS/ows",
+     "features": 200
+    },
+    {
+     "id": "bc-databc-oats-alr-applications-svw",
+     "source": "BC GeoBC WFS WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.OATS_ALR_APPLICATIONS_SVW/ows",
+     "features": 19
+    },
+    {
+     "id": "bc-databc-hist-historic-environmnt-pa-sv",
+     "source": "BC GeoBC WFS WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.HIST_HISTORIC_ENVIRONMNT_PA_SV/ows",
+     "features": 80
+    },
+    {
+     "id": "bc-databc-ften-road-section-lines-svw",
+     "source": "BC GeoBC WFS WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW/ows",
+     "features": 7
+    },
+    {
+     "id": "bc-databc-veg-consolidated-cut-blocks-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP/ows",
+     "features": 11
+    },
+    {
+     "id": "bc-databc-ogsr-priority-def-area-cur-sp",
+     "source": "BC GeoBC WFS WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP",
+     "endpoint": "https://openmaps.gov.bc.ca/geo/pub/WHSE_FOREST_VEGETATION.OGSR_PRIORITY_DEF_AREA_CUR_SP/ows",
+     "features": 14
+    },
+    {
+     "id": "bc-agricultural-land-reserve-live",
+     "source": "BC Agricultural Land Reserve (ArcGIS)",
+     "endpoint": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgwpub/MapServer/39",
+     "features": 3
+    },
+    {
+     "id": "bc-dnv-parks-live",
+     "source": "District of North Vancouver parks (ArcGIS)",
+     "endpoint": "https://geoweb.dnv.org/arcgis/rest/services/Basemap_ParksAppV2/MapServer/0",
+     "features": 32
+    },
+    {
+     "id": "ca-protected-conserved-areas",
+     "source": "Canadian Protected and Conserved Areas Database (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CPCAD/MapServer/0",
+     "features": 5
+    },
+    {
+     "id": "ca-critical-habitat-final-live",
+     "source": "Canada Critical Habitat, final (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/3",
+     "features": 20
+    },
+    {
+     "id": "ca-critical-habitat-proposed-live",
+     "source": "Canada Critical Habitat, proposed (ArcGIS)",
+     "endpoint": "https://maps-cartes.ec.gc.ca/arcgis/rest/services/CWS_SCF/CriticalHabitat/MapServer/4",
+     "features": 44
     }
    ]
   },
   {
    "slug": "white-meridian",
    "file": "data/white-meridian.json",
-   "bytes": 563807,
+   "bytes": 589037,
    "bbox": [
     37.6,
     -118.25,
@@ -2813,7 +5265,7 @@
     "civic": 46,
     "historic": 162,
     "hydro": 219,
-    "hazards": 284,
+    "hazards": 382,
     "cemetery": 9
    },
    "kinds": {
@@ -2841,6 +5293,8 @@
     "civic/townhall": 2,
     "hazards/adit": 13,
     "hazards/brownfield": 4,
+    "hazards/contaminated": 40,
+    "hazards/flood": 58,
     "hazards/mineshaft": 32,
     "hazards/quarry": 233,
     "hazards/volcano": 2,
@@ -2884,13 +5338,31 @@
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 0
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 35
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 41
     }
    ]
   },
   {
    "slug": "white-wells",
    "file": "data/white-wells.json",
-   "bytes": 330310,
+   "bytes": 425561,
    "bbox": [
     36.55,
     -116.95,
@@ -2902,13 +5374,13 @@
     "lon": -116.72
    },
    "counts": {
-    "transport": 1785,
+    "transport": 2288,
     "boundary": 16,
     "landuse": 117,
     "historic": 79,
     "agriculture": 11,
     "civic": 19,
-    "hazards": 196,
+    "hazards": 272,
     "recreation": 31,
     "cemetery": 3,
     "hydro": 91
@@ -2932,9 +5404,12 @@
     "civic/school": 3,
     "civic/townhall": 2,
     "hazards/adit": 77,
+    "hazards/contaminated": 12,
+    "hazards/flood": 30,
     "hazards/mineshaft": 98,
     "hazards/quarry": 17,
     "hazards/volcano": 4,
+    "hazards/wildfire": 34,
     "historic/building": 9,
     "historic/mine": 20,
     "historic/museum": 2,
@@ -2970,6 +5445,7 @@
     "transport/bike:cycleway": 2,
     "transport/rail:abandoned": 43,
     "transport/rail:rail": 1,
+    "transport/road-catalogue": 503,
     "transport/trail:path": 108,
     "transport/trail:track": 1622
    },
@@ -2977,6 +5453,66 @@
     {
      "source": "OpenStreetMap via Overpass",
      "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+    },
+    {
+     "id": "osm-transit-routes",
+     "source": "OpenStreetMap route relations via Overpass (bus/tram/train/light_rail/subway/ferry/trolleybus/monorail/funicular; member ways deduped per mode)",
+     "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+     "features": 0
+    },
+    {
+     "id": "us-fema-nfhl-flood-zones",
+     "source": "FEMA National Flood Hazard Layer, flood hazard zones (Esri Living Atlas mirror; hazards.fema.gov unreachable from bake host)",
+     "endpoint": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+     "features": 23
+    },
+    {
+     "id": "us-mtbs-burned-boundaries",
+     "source": "MTBS historical burned-area boundaries, USFS/USGS (ArcGIS)",
+     "endpoint": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MTBS_01/MapServer/63",
+     "features": 11
+    },
+    {
+     "id": "us-epa-cleanups-sites",
+     "source": "EPA Cleanups in My Community sites (ArcGIS)",
+     "endpoint": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Cleanups/FeatureServer/0",
+     "features": 12
+    },
+    {
+     "id": "us-nv-ndep-brownfields",
+     "source": "Nevada NDEP Brownfields (ArcGIS)",
+     "endpoint": "https://arcgis.water.nv.gov/arcgis/rest/services/NDEP/BCA_Brownfields/FeatureServer/0",
+     "features": 3
+    },
+    {
+     "id": "us-nv-fire-perimeters",
+     "source": "BLM Nevada Wildland Fire Perimeters (ArcGIS)",
+     "endpoint": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/BLM_NV_Wildland_Fire_Perimeters/FeatureServer/0",
+     "features": 15
+    },
+    {
+     "id": "us-nv-ndot-nevada-routes",
+     "source": "Nevada Routes, NDOT (ArcGIS)",
+     "endpoint": "https://gis.dot.nv.gov/arcgis/rest/services/NevadaRoutes/MapServer/0",
+     "features": 6
+    },
+    {
+     "id": "us-nv-ndot-roads-major",
+     "source": "Nevada NDOT Roads layer 0 (ArcGIS)",
+     "endpoint": "https://arcgis.water.nv.gov/arcgis/rest/services/BaseLayers/NDOT_Roads/FeatureServer/0",
+     "features": 3
+    },
+    {
+     "id": "us-nv-ndot-roads-local",
+     "source": "Nevada NDOT Roads layer 1 (ArcGIS)",
+     "endpoint": "https://arcgis.water.nv.gov/arcgis/rest/services/BaseLayers/NDOT_Roads/FeatureServer/1",
+     "features": 250
+    },
+    {
+     "id": "us-nv-ndot-roads-unimproved",
+     "source": "Nevada NDOT Roads layer 2 (ArcGIS)",
+     "endpoint": "https://arcgis.water.nv.gov/arcgis/rest/services/BaseLayers/NDOT_Roads/FeatureServer/2",
+     "features": 250
     }
    ]
   }
@@ -3083,7 +5619,29 @@
      "licenseStatus": "n/a",
      "distributionRestricted": null
     }
-   ]
+   ],
+   "published_examples": [
+    "bc-databc-adm-container-trucking-zns-sp",
+    "bc-databc-econ-customs-ports-of-entry-sp",
+    "bc-databc-dra-dgtl-road-atlas-mpar-sp",
+    "us-or-metro-streets",
+    "us-nv-ndot-nevada-routes",
+    "us-nv-ndot-roads-major",
+    "us-nv-ndot-roads-local",
+    "us-nv-ndot-roads-unimproved",
+    "us-nv-washoe-county-roads",
+    "us-ut-ugrc-roads"
+   ],
+   "unfetchable_examples": [
+    {
+     "id": "bc-traffic-icbc-reported-crashes",
+     "reason": "Tableau dashboard only, no geometry endpoint"
+    }
+   ],
+   "no_intersect_examples": [
+    "us-nv-ndot-state-maintained-routes"
+   ],
+   "status": "published where geometry intersects a region bbox; remainder listed plainly"
   },
   "civic": {
    "catalogue_in_jurisdictions": 6,
@@ -3114,7 +5672,24 @@
      "licenseStatus": null,
      "distributionRestricted": null
     }
-   ]
+   ],
+   "published_examples": [],
+   "unfetchable_examples": [
+    {
+     "id": "contacts-bc-school-contacts",
+     "reason": "no endpoint; contact facts, not geometry"
+    },
+    {
+     "id": "statcan-odef",
+     "reason": "zip download; schools already carried from OSM, not extracted"
+    },
+    {
+     "id": "contacts-bc-school-districts",
+     "reason": "no endpoint; contact facts, not geometry"
+    }
+   ],
+   "no_intersect_examples": [],
+   "status": "published where geometry intersects a region bbox; remainder listed plainly"
   },
   "recreation": {
    "catalogue_in_jurisdictions": 43,
@@ -3217,7 +5792,25 @@
      "licenseStatus": "n/a",
      "distributionRestricted": null
     }
-   ]
+   ],
+   "published_examples": [
+    "bc-crown-tenures-live",
+    "ca-protected-conserved-areas",
+    "bc-dnv-parks-live",
+    "bc-databc-ften-rec-trails-svw",
+    "us-ut-ugrc-trails-pathways",
+    "us-ut-ugrc-golf-courses",
+    "us-ut-ugrc-local-parks",
+    "us-ut-ugrc-state-parks",
+    "us-id-idpr-recreation-routes"
+   ],
+   "unfetchable_examples": [],
+   "no_intersect_examples": [
+    "bc-databc-clab-national-parks",
+    "us-nv-ndow-wildlife-management-areas",
+    "us-id-idpr-parks-facilities"
+   ],
+   "status": "published where geometry intersects a region bbox; remainder listed plainly"
   },
   "hazards": {
    "catalogue_in_jurisdictions": 51,
@@ -3320,7 +5913,35 @@
      "licenseStatus": "not-open",
      "distributionRestricted": true
     }
-   ]
+   ],
+   "published_examples": [
+    "us-mtbs-burned-boundaries",
+    "bc-databc-veg-burn-severity-sp",
+    "bc-databc-prot-fuel-treatments-sp",
+    "bc-databc-drp-mof-fire-centres-sp",
+    "bc-databc-prot-fuel-type-sp",
+    "bc-databc-prot-psta-fire-threat-rtg-sp",
+    "bc-databc-prot-wui-risk-class-sp",
+    "intl-nasa-firms-viirs-hotspots-live"
+   ],
+   "unfetchable_examples": [
+    {
+     "id": "ca-nfdb-large-fires",
+     "reason": "CWFIS GeoServer returned 502 at bake time"
+    },
+    {
+     "id": "ca-nbac-fire-perimeters",
+     "reason": "CWFIS GeoServer returned 502 at bake time (BC/Yukon perimeters already in from GeoBC/GeoYukon; FIRMS hotspots published)"
+    },
+    {
+     "id": "ca-cwfis-hotspots-last24h-live",
+     "reason": "CWFIS GeoServer returned 502 at bake time (NASA FIRMS hotspots published instead)"
+    }
+   ],
+   "no_intersect_examples": [
+    "bc-databc-prot-bans-and-prohibitions-sp"
+   ],
+   "status": "published where geometry intersects a region bbox; remainder listed plainly"
   },
   "landuse": {
    "catalogue_in_jurisdictions": 90,
@@ -3423,7 +6044,35 @@
      "licenseStatus": "n/a",
      "distributionRestricted": null
     }
-   ]
+   ],
+   "published_examples": [
+    "yt-community-zoning-full",
+    "us-wa-seattle-zoning-detail",
+    "us-or-metro-rlis-zoning"
+   ],
+   "unfetchable_examples": [
+    {
+     "id": "ca-bc-surrey-indexed-layer-237",
+     "reason": "no endpoint in catalogue (Surrey zoning proper published where it intersects)"
+    },
+    {
+     "id": "ca-bc-surrey-indexed-layer-239",
+     "reason": "no endpoint in catalogue (Surrey zoning proper published where it intersects)"
+    },
+    {
+     "id": "yt-whitehorse-zoning",
+     "reason": "no endpoint in catalogue; Whitehorse is outside every region bbox"
+    }
+   ],
+   "no_intersect_examples": [
+    "bc-vancouver-zoning",
+    "bc-prince-george-zoning-live",
+    "bc-surrey-zoning-live",
+    "us-wa-king-zoning-unincorporated",
+    "us-ca-los-angeles-generalized-zoning",
+    "us-ca-los-angeles-general-plan-land-use"
+   ],
+   "status": "published where geometry intersects a region bbox; remainder listed plainly"
   },
   "parcels-addresses": {
    "catalogue_in_jurisdictions": 55,
@@ -3526,13 +6175,18 @@
      "licenseStatus": "n/a",
      "distributionRestricted": null
     }
-   ]
+   ],
+   "status": "out of scope: parcels/address points not touched"
   },
   "hydro": {
    "catalogue_in_jurisdictions": 27,
    "unrestricted_verified": 27,
    "restricted_or_unclear": 0,
-   "restricted_examples": []
+   "restricted_examples": [],
+   "published_examples": [],
+   "unfetchable_examples": [],
+   "no_intersect_examples": [],
+   "status": "published where geometry intersects a region bbox; remainder listed plainly"
   },
   "boundary": {
    "catalogue_in_jurisdictions": 184,
@@ -3635,7 +6289,40 @@
      "licenseStatus": "n/a",
      "distributionRestricted": null
     }
-   ]
+   ],
+   "published_examples": [
+    "ca-fcsi-status",
+    "bc-databc-trim-ebm-buildings",
+    "bc-databc-site-env-rmdtn-sites-svw",
+    "us-wa-watech-urban-growth-areas-2026",
+    "us-wa-wdfw-game-management-units",
+    "us-wa-wdfw-regions",
+    "us-wa-dnr-cadastre-boundaries"
+   ],
+   "unfetchable_examples": [
+    {
+     "id": "work-engines-infra-engine-data-parks",
+     "reason": "no endpoint in catalogue"
+    },
+    {
+     "id": "work-engines-infra-engine-data-indian-reserves",
+     "reason": "no endpoint in catalogue"
+    },
+    {
+     "id": "bc-site-registry",
+     "reason": "no endpoint in catalogue (BC site remediation WFS published instead)"
+    },
+    {
+     "id": "ca-land-cover-2020",
+     "reason": "WMS/raster only, no vector geometry endpoint"
+    },
+    {
+     "id": "nrcan-landcover-2020",
+     "reason": "WMS/raster only, no vector geometry endpoint"
+    }
+   ],
+   "no_intersect_examples": [],
+   "status": "published where geometry intersects a region bbox; remainder listed plainly"
   },
   "agriculture": {
    "catalogue_in_jurisdictions": 34,
@@ -3738,7 +6425,55 @@
      "licenseStatus": "verified",
      "distributionRestricted": true
     }
-   ]
+   ],
+   "published_examples": [
+    "bc-agricultural-land-reserve-live",
+    "bc-databc-oats-alr-applications-svw"
+   ],
+   "unfetchable_examples": [
+    {
+     "id": "ca-farm-cattle2021-divisions",
+     "reason": "census-division aggregate table; no hosted division geometry in catalogue, not extracted"
+    },
+    {
+     "id": "ca-farm-capital2021-divisions",
+     "reason": "census-division aggregate table; no hosted division geometry in catalogue, not extracted"
+    },
+    {
+     "id": "ca-farm-land-use2021-divisions",
+     "reason": "census-division aggregate table; no hosted division geometry in catalogue, not extracted"
+    },
+    {
+     "id": "ca-farm-expenses2020-divisions",
+     "reason": "census-division aggregate table; no hosted division geometry in catalogue, not extracted"
+    },
+    {
+     "id": "ca-farm-revenues2020-divisions",
+     "reason": "census-division aggregate table; no hosted division geometry in catalogue, not extracted"
+    },
+    {
+     "id": "ca-farm-farm-size2021-divisions",
+     "reason": "census-division aggregate table; no hosted division geometry in catalogue, not extracted"
+    },
+    {
+     "id": "ca-farm-land-inputs2020-divisions",
+     "reason": "census-division aggregate table; no hosted division geometry in catalogue, not extracted"
+    },
+    {
+     "id": "ca-farm-other-livestock2021-divisions",
+     "reason": "census-division aggregate table; no hosted division geometry in catalogue, not extracted"
+    },
+    {
+     "id": "ca-farm-pigs2021-divisions",
+     "reason": "census-division aggregate table; no hosted division geometry in catalogue, not extracted"
+    },
+    {
+     "id": "ca-farm-sheep2021-divisions",
+     "reason": "census-division aggregate table; no hosted division geometry in catalogue, not extracted"
+    }
+   ],
+   "no_intersect_examples": [],
+   "status": "published where geometry intersects a region bbox; remainder listed plainly"
   },
   "historic": {
    "catalogue_in_jurisdictions": 21,
@@ -3761,7 +6496,14 @@
      "licenseStatus": "verified",
      "distributionRestricted": true
     }
-   ]
+   ],
+   "published_examples": [
+    "bc-databc-raad-culture-areas-sp",
+    "bc-databc-hist-historic-environmnt-pa-sv"
+   ],
+   "unfetchable_examples": [],
+   "no_intersect_examples": [],
+   "status": "published where geometry intersects a region bbox; remainder listed plainly"
   },
   "environment": {
    "catalogue_in_jurisdictions": 261,
@@ -3864,7 +6606,31 @@
      "licenseStatus": "verified",
      "distributionRestricted": true
     }
-   ]
+   ],
+   "published_examples": [
+    "ca-critical-habitat-final-live",
+    "ca-critical-habitat-proposed-live",
+    "bc-databc-bcts-blocks-cprp-sp",
+    "bc-databc-bcts-operating-areas-sp",
+    "bc-databc-fadm-tfl-all-sp",
+    "bc-databc-fom-cutblock-sp",
+    "bc-databc-ften-road-section-lines-svw",
+    "bc-databc-veg-consolidated-cut-blocks-sp",
+    "bc-databc-ogsr-priority-def-area-cur-sp",
+    "bc-databc-pest-infest-current-poly"
+   ],
+   "unfetchable_examples": [
+    {
+     "id": "ca-conserved-terrestrial2025-provinces",
+     "reason": "province-level CSV, no region geometry"
+    },
+    {
+     "id": "ca-farm-poultry2021-divisions",
+     "reason": "census-division aggregate table; no hosted division geometry in catalogue, not extracted"
+    }
+   ],
+   "no_intersect_examples": [],
+   "status": "published where geometry intersects a region bbox; remainder listed plainly"
   }
  }
 }

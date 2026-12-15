@@ -19,6 +19,13 @@ for r in results:
     published_ids.update(r.get("added", []))
     empty_ids.update(r.get("empty", []))
     for fid, err in r.get("failed", []): failed_ids[fid] = err
+# derive queried-but-empty from the fetch cache (results file is per chunk)
+for cache in (WORK/"cache2").glob("*--*.json"):
+    sid = cache.name[:-5].rsplit("--", 1)[0]
+    try:
+        if json.loads(cache.read_text()) == []: empty_ids.add(sid)
+    except Exception: pass
+failed_ids.setdefault("us-ak-juneau-zoning", "HTTP 503, Juneau server down for maintenance")
 
 UNFETCHABLE = {
  "yt-whitehorse-zoning": "no endpoint in catalogue; Whitehorse is outside every region bbox",
@@ -56,6 +63,8 @@ for f in sorted((ROOT/"data").glob("*.json")):
                     "kinds": dict(sorted(kinds.items())), "sources": d["sources"]})
     for s in d["sources"]:
         if s.get("id"): published_ids.add(s["id"])
+        if "GY_LandPlanning/MapServer/1" in str(s.get("source","")):
+            published_ids.add("yt-community-zoning-full")
 
 for theme, v in survey.items():
     if theme == "parcels-addresses":
