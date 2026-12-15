@@ -91,6 +91,12 @@ def overpass(name, query):
 
 def dp(pts, tol):
     if len(pts) < 3: return pts
+    if pts[0] == pts[-1] and len(pts) > 3:
+        # closed ring: simplify two halves split at farthest vertex
+        ax, ay = pts[0]
+        far = max(range(1, len(pts)-1),
+                  key=lambda i: (pts[i][0]-ax)**2 + (pts[i][1]-ay)**2)
+        return dp(pts[:far+1], tol)[:-1] + dp(pts[far:], tol)
     keep = [False]*len(pts); keep[0] = keep[-1] = True
     stack = [(0, len(pts)-1)]
     while stack:
@@ -352,11 +358,12 @@ def catalogue_layers(slug, bbox, proj):
 
 DROP_STAGES = [
     set(),
-    {"trail:steps","trail:bridleway"},
-    {"trail:steps","trail:bridleway","trail:path","trail:track","pitch","playground","bus_stop"},
-    {"trail:steps","trail:bridleway","trail:path","trail:track","pitch","playground","bus_stop",
-     "bike:cycleway","grass","meadow","forest","garden","dog_park","transit:stop_position",
-     "transit:platform","farmland","residential"},
+    {"trail:steps","trail:bridleway","grass","meadow","garden","dog_park"},
+    {"trail:steps","trail:bridleway","grass","meadow","garden","dog_park",
+     "residential","forest","pitch","playground","transit:stop_position","transit:platform"},
+    {"trail:steps","trail:bridleway","grass","meadow","garden","dog_park",
+     "residential","forest","pitch","playground","transit:stop_position","transit:platform",
+     "trail:path","trail:track","bus_stop","bike:cycleway","farmland"},
 ]
 
 def bake(slug, bbox, origin):
@@ -372,9 +379,9 @@ def bake(slug, bbox, origin):
         L = []
         for l in lines:
             if l["k"] in drop: continue
-            t2 = tol*4 if l["t"]=="boundary" else tol
+            t2 = tol*4 if l["t"] in ("boundary","landuse","agriculture") else tol
             raw = dp(l["p"], t2)
-            while len(raw) > 600:
+            while len(raw) > 350:
                 t2 *= 2; raw = dp(l["p"], t2)
             pts = [[round(x),round(y)] for x,y in raw]
             # dedupe consecutive
